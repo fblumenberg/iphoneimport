@@ -17,9 +17,9 @@
 | T005 | Implement ImportHistory model | WP01 | No | [D] |
 | T006 | Implement HistoryRepository with atomic JSON read/write | WP01 | No | [D] |
 | T007 | Unit tests for HistoryRepository | WP01 | No | [D] |
-| T008 | Implement DeviceService (WPD device enumeration + error classification) | WP02 | [P] |
-| T009 | Implement MediaFileEnumerator (DCIM tree walk, extension filter) | WP02 | [P] |
-| T010 | Unit tests for DeviceService and MediaFileEnumerator | WP02 | [P] |
+| T008 | Implement DeviceService (WPD device enumeration + error classification) | WP02 | [D] |
+| T009 | Implement MediaFileEnumerator (DCIM tree walk, extension filter) | WP02 | [D] |
+| T010 | Unit tests for DeviceService and MediaFileEnumerator | WP02 | [D] |
 | T011 | Implement ImportHistoryService (dedup lookup + record) | WP03 | [P] |
 | T012 | Implement FileImporter (copy loop + per-file error resilience) | WP03 | [P] |
 | T013 | Unit tests for ImportHistoryService | WP03 | [P] |
@@ -74,9 +74,9 @@
 **Independent test**: With a real device connected, `DeviceService.GetConnectedIPhone()` returns a device and `MediaFileEnumerator.EnumerateFiles()` yields at least one file. Unit tests pass with mocked device.
 
 **Included subtasks**:
-- [ ] T008 Implement DeviceService (WP02)
-- [ ] T009 Implement MediaFileEnumerator (WP02)
-- [ ] T010 Unit tests for DeviceService and MediaFileEnumerator (WP02)
+- [x] T008 Implement DeviceService (WP02)
+- [x] T009 Implement MediaFileEnumerator (WP02)
+- [x] T010 Unit tests for DeviceService and MediaFileEnumerator (WP02)
 
 **Implementation sketch**:
 1. `DeviceService.cs`: call `MediaDevice.GetDevices()`, identify iPhone by device description, return null/throw typed exceptions for not-found and access-denied
