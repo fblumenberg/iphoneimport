@@ -6,7 +6,7 @@ requirement_refs:
 - C-005
 planning_base_branch: master
 merge_target_branch: master
-branch_strategy: Feature branch from master; merge back to master on completion
+branch_strategy: Planning artifacts for this feature were generated on master. During /spec-kitty.implement this WP may branch from a dependency-specific base, but completed changes must merge back into master unless the human explicitly redirects the landing branch.
 subtasks:
 - T001
 - T002
@@ -22,9 +22,12 @@ authoritative_surface: src/IPhoneImporter/
 execution_mode: code_change
 owned_files:
 - src/IPhoneImporter/IPhoneImporter.csproj
-- src/IPhoneImporter/Models/**
+- src/IPhoneImporter/Models/MediaFile.cs
+- src/IPhoneImporter/Models/ImportRecord.cs
+- src/IPhoneImporter/Models/ImportHistory.cs
 - src/IPhoneImporter/Infrastructure/**
-- tests/IPhoneImporter.Tests/**
+- tests/IPhoneImporter.Tests/IPhoneImporter.Tests.csproj
+- tests/IPhoneImporter.Tests/HistoryRepositoryTests.cs
 - IPhoneImporter.sln
 tags: []
 ---

@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "mission_slug": "iphone-photo-video-importer-cli-01KTVEW8",
+  "mission_id": "01KTVEW8QQHECEHTM0M2KC2M40",
+  "mission_branch": "kitty/mission-iphone-photo-video-importer-cli-01KTVEW8",
+  "target_branch": "master",
+  "lanes": [
+    {
+      "lane_id": "lane-a",
+      "wp_ids": [
+        "WP01",
+        "WP02",
+        "WP03",
+        "WP04"
+      ],
+      "write_scope": [
+        "IPhoneImporter.sln",
+        "src/IPhoneImporter/Commands/**",
+        "src/IPhoneImporter/Exceptions/**",
+        "src/IPhoneImporter/IPhoneImporter.csproj",
+        "src/IPhoneImporter/Infrastructure/**",
+        "src/IPhoneImporter/Models/ImportHistory.cs",
+        "src/IPhoneImporter/Models/ImportRecord.cs",
+        "src/IPhoneImporter/Models/ImportResult.cs",
+        "src/IPhoneImporter/Models/MediaFile.cs",
+        "src/IPhoneImporter/Program.cs",
+        "src/IPhoneImporter/Services/DeviceService.cs",
+        "src/IPhoneImporter/Services/FileImporter.cs",
+        "src/IPhoneImporter/Services/IDeviceService.cs",
+        "src/IPhoneImporter/Services/IFileImporter.cs",
+        "src/IPhoneImporter/Services/IImportHistoryService.cs",
+        "src/IPhoneImporter/Services/IMediaFileEnumerator.cs",
+        "src/IPhoneImporter/Services/ImportHistoryService.cs",
+        "src/IPhoneImporter/Services/MediaFileEnumerator.cs",
+        "tests/IPhoneImporter.Tests/DeviceServiceTests.cs",
+        "tests/IPhoneImporter.Tests/FileImporterTests.cs",
+        "tests/IPhoneImporter.Tests/HistoryRepositoryTests.cs",
+        "tests/IPhoneImporter.Tests/IPhoneImporter.Tests.csproj",
+        "tests/IPhoneImporter.Tests/ImportHistoryServiceTests.cs",
+        "tests/IPhoneImporter.Tests/MediaFileEnumeratorTests.cs"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "artifact-rendering",
+        "tracker-integration",
+        "workspace"
+      ],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    }
+  ],
+  "computed_at": "2026-06-11T14:05:40.155482+00:00",
+  "computed_from": "dependency_graph+ownership",
+  "planning_artifact_wps": [],
+  "collapse_report": {
+    "events": [
+      {
+        "wp_a": "WP02",
+        "wp_b": "WP01",
+        "rule": "dependency",
+        "evidence": "WP02 depends on WP01"
+      },
+      {
+        "wp_a": "WP03",
+        "wp_b": "WP01",
+        "rule": "dependency",
+        "evidence": "WP03 depends on WP01"
+      },
+      {
+        "wp_a": "WP04",
+        "wp_b": "WP02",
+        "rule": "dependency",
+        "evidence": "WP04 depends on WP02"
+      }
+    ],
+    "total_merges": 3,
+    "independent_wps_collapsed": 0,
+    "by_rule": {
+      "dependency": 3
+    }
+  }
+}
