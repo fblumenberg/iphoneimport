@@ -1,0 +1,8 @@
+using IPhoneImporter.Models;
+
+namespace IPhoneImporter.Services;
+
+public interface IMediaFileEnumerator
+{
+    IEnumerable<MediaFile> EnumerateFiles(IMediaDeviceAdapter device);
+}
