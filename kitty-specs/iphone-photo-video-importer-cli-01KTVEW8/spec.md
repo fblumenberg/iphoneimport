@@ -42,6 +42,14 @@ A command-line tool for Windows that connects to an iPhone via USB, discovers al
 2. Tool prints: "iPhone found but access denied. Unlock your iPhone and tap 'Trust' if prompted."
 3. Tool exits with a non-zero exit code
 
+### Error Flow: Individual File Import Failure
+
+1. During an import of 500 files, one file fails to copy (e.g. read error, corrupt file, or interrupted transfer)
+2. Tool prints a warning for that file: "WARN: Failed to import IMG_0042.JPG — [reason]. Skipping."
+3. Tool continues with the remaining 499 files
+4. Completion summary shows files copied, files failed, and files skipped
+5. Tool exits with a distinct exit code indicating partial success
+
 ## Functional Requirements
 
 | ID | Requirement | Status |
@@ -55,10 +63,12 @@ A command-line tool for Windows that connects to an iPhone via USB, discovers al
 | FR-007 | The tool shall maintain a persistent import history recording each successfully imported file | Proposed |
 | FR-008 | On subsequent runs, the tool shall skip files already present in the import history | Proposed |
 | FR-009 | The tool shall print progress to the terminal during import, including the current file name and a running count | Proposed |
-| FR-010 | The tool shall print a completion summary showing total files found, files copied, files skipped, and elapsed time | Proposed |
-| FR-011 | The tool shall exit with code 0 on success and a non-zero exit code on any failure | Proposed |
+| FR-010 | The tool shall print a completion summary showing total files found, files copied, files skipped, files failed, and elapsed time | Proposed |
+| FR-011 | The tool shall exit with code 0 when all eligible files import successfully, code 1 on a fatal error (device not found, access denied), and code 2 when the import completes but one or more individual files failed | Proposed |
 | FR-012 | The tool shall support a `--dry-run` flag that lists files that would be imported without copying them | Proposed |
 | FR-013 | The tool shall support a `--reset` flag that clears the import history, causing all files to be treated as new on the next run | Proposed |
+| FR-014 | When copying an individual file fails, the tool shall log a warning with the filename and reason, then continue importing the remaining files without stopping | Proposed |
+| FR-015 | Files that failed to import shall not be added to the import history, so they are retried automatically on the next run | Proposed |
 
 ## Non-Functional Requirements
 
@@ -85,6 +95,7 @@ A command-line tool for Windows that connects to an iPhone via USB, discovers al
 - Running the tool a second time with no new photos taken copies zero files and exits with code 0
 - The import history survives tool restarts and partial imports without losing previously recorded entries
 - The tool produces a clearly documented exit code that enables scripted or scheduled automation
+- A single file failure does not abort the import; the tool completes all remaining files and reports a non-zero exit code only to indicate partial failure
 
 ## Key Entities
 
