@@ -269,3 +269,4 @@ With a physical iPhone connected: run the tool under a debugger and confirm `Med
 ## Activity Log
 
 - 2026-06-11T14:16:21Z – claude – shell_pid=8880 – Started implementation via action command
+- 2026-06-11T14:19:04Z – claude – shell_pid=8880 – WP02 complete: DeviceService, MediaFileEnumerator, IMediaDeviceAdapter, 4 unit tests. SDK not installed — manual build verification required.
