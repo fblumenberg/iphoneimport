@@ -1,0 +1,10 @@
+{
+  "created_at": "2026-06-11T11:45:35.747049+00:00",
+  "friendly_name": "newfeature",
+  "mission_id": "01KTV810736Y0V8BDAVXR4PR51",
+  "mission_number": null,
+  "mission_slug": "newfeature-01KTV810",
+  "mission_type": "software-dev",
+  "slug": "newfeature-01KTV810",
+  "target_branch": "master"
+}
