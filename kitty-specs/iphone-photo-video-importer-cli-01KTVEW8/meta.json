@@ -1,10 +1,12 @@
 {
   "created_at": "2026-06-11T13:45:20.627916+00:00",
-  "friendly_name": "iphone photo video importer cli",
+  "friendly_name": "iPhone Photo & Video Importer CLI",
   "mission_id": "01KTVEW8QQHECEHTM0M2KC2M40",
   "mission_number": null,
   "mission_slug": "iphone-photo-video-importer-cli-01KTVEW8",
   "mission_type": "software-dev",
   "slug": "iphone-photo-video-importer-cli-01KTVEW8",
-  "target_branch": "master"
+  "source_description": "A Windows .NET CLI tool that connects to an iPhone via USB, imports all photos and videos to a user-specified output folder, and tracks previously imported files to enable incremental imports.",
+  "target_branch": "master",
+  "vcs": "git"
 }
