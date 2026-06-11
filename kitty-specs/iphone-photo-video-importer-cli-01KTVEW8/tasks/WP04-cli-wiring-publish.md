@@ -22,8 +22,8 @@ subtasks:
 - T018
 - T019
 - T020
-agent: "claude:sonnet:implementer:implementer"
-shell_pid: "3616"
+agent: "claude:sonnet:reviewer:reviewer"
+shell_pid: "15048"
 history:
 - date: '2026-06-11'
   event: Created
@@ -448,3 +448,4 @@ End-to-end smoke test checklist:
 
 - 2026-06-11T14:39:18Z – claude:sonnet:implementer:implementer – shell_pid=3616 – Started implementation via action command
 - 2026-06-11T14:41:55Z – claude:sonnet:implementer:implementer – shell_pid=3616 – WP04 complete: Program.cs, ImportCommand, ResetCommand, Spectre.Console progress, exit codes 0/1/2
+- 2026-06-11T14:42:19Z – claude:sonnet:reviewer:reviewer – shell_pid=15048 – Started review via action command
