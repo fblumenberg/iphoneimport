@@ -334,3 +334,4 @@ Run through the "Individual File Import Failure" user scenario from spec.md manu
 ## Activity Log
 
 - 2026-06-11T14:31:34Z – claude – shell_pid=1468 – Started implementation via action command
+- 2026-06-11T14:34:59Z – claude – shell_pid=1468 – WP03 complete: ImportHistoryService, FileImporter with per-file error resilience, 10 unit tests
