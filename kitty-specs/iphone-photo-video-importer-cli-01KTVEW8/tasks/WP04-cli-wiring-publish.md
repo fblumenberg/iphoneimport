@@ -22,6 +22,8 @@ subtasks:
 - T018
 - T019
 - T020
+agent: "claude:sonnet:implementer:implementer"
+shell_pid: "3616"
 history:
 - date: '2026-06-11'
   event: Created
@@ -441,3 +443,7 @@ End-to-end smoke test checklist:
 4. Simulate failure by unplugging USB mid-import — verify partial history is saved and next run retries the gap
 5. Run with no device — verify exit code 1 and correct error message
 6. Run `--dry-run` — verify no files on disk, exit code 0
+
+## Activity Log
+
+- 2026-06-11T14:39:18Z – claude:sonnet:implementer:implementer – shell_pid=3616 – Started implementation via action command
