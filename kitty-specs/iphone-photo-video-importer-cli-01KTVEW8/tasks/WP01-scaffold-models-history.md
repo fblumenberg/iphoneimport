@@ -7,6 +7,9 @@ requirement_refs:
 planning_base_branch: master
 merge_target_branch: master
 branch_strategy: Planning artifacts for this feature were generated on master. During /spec-kitty.implement this WP may branch from a dependency-specific base, but completed changes must merge back into master unless the human explicitly redirects the landing branch.
+base_branch: kitty/mission-iphone-photo-video-importer-cli-01KTVEW8
+base_commit: 32862bd6271a106108e0bc87851d52c77bd95e60
+created_at: '2026-06-11T14:07:52.062549+00:00'
 subtasks:
 - T001
 - T002
@@ -15,6 +18,7 @@ subtasks:
 - T005
 - T006
 - T007
+shell_pid: '9632'
 history:
 - date: '2026-06-11'
   event: Created

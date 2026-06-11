@@ -1,0 +1,11 @@
+vcs:
+  type: git
+agents:
+  available:
+  - claude
+  auto_commit: true
+project:
+  uuid: a1928bd1-2b89-43dc-9d3a-c6b46f3f8cc1
+  slug: claude
+  node_id: 9c7bc094baa3
+  build_id: 72dffc48-c32b-4346-bbd1-b930fcc4b7f1
