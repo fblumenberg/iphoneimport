@@ -24,12 +24,12 @@
 | T012 | Implement FileImporter (copy loop + per-file error resilience) | WP03 | [D] |
 | T013 | Unit tests for ImportHistoryService | WP03 | [D] |
 | T014 | Unit tests for FileImporter error resilience | WP03 | [D] |
-| T015 | Wire CLI with System.CommandLine (root + options) | WP04 | No |
-| T016 | Implement ImportCommand (orchestrate scan → filter → copy → summary) | WP04 | No |
-| T017 | Implement ResetCommand | WP04 | No |
-| T018 | Add Spectre.Console progress display and colored output | WP04 | No |
-| T019 | Implement exit codes (0 / 1 / 2) | WP04 | No |
-| T020 | Configure self-contained single-file publish in .csproj | WP04 | No |
+| T015 | Wire CLI with System.CommandLine (root + options) | WP04 | No | [D] |
+| T016 | Implement ImportCommand (orchestrate scan → filter → copy → summary) | WP04 | No | [D] |
+| T017 | Implement ResetCommand | WP04 | No | [D] |
+| T018 | Add Spectre.Console progress display and colored output | WP04 | No | [D] |
+| T019 | Implement exit codes (0 / 1 / 2) | WP04 | No | [D] |
+| T020 | Configure self-contained single-file publish in .csproj | WP04 | No | [D] |
 
 ---
 
@@ -123,12 +123,12 @@
 **Independent test**: `iphoneimport --help` prints correct usage; `--dry-run` lists files without copying; exit codes are correct for each scenario; `dotnet publish` produces a single `.exe`
 
 **Included subtasks**:
-- [ ] T015 Wire CLI with System.CommandLine (WP04)
-- [ ] T016 Implement ImportCommand handler (WP04)
-- [ ] T017 Implement ResetCommand handler (WP04)
-- [ ] T018 Add Spectre.Console progress display (WP04)
-- [ ] T019 Implement exit codes 0 / 1 / 2 (WP04)
-- [ ] T020 Configure self-contained single-file publish (WP04)
+- [x] T015 Wire CLI with System.CommandLine (WP04)
+- [x] T016 Implement ImportCommand handler (WP04)
+- [x] T017 Implement ResetCommand handler (WP04)
+- [x] T018 Add Spectre.Console progress display (WP04)
+- [x] T019 Implement exit codes 0 / 1 / 2 (WP04)
+- [x] T020 Configure self-contained single-file publish (WP04)
 
 **Implementation sketch**:
 1. `Program.cs`: create `RootCommand`, add `--output`/`-o` (required, DirectoryInfo), `--dry-run` (bool flag), and `--reset` (bool flag); wire to `ImportCommand` / `ResetCommand`
