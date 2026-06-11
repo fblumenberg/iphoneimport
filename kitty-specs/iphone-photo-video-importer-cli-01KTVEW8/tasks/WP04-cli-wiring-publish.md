@@ -447,3 +447,4 @@ End-to-end smoke test checklist:
 ## Activity Log
 
 - 2026-06-11T14:39:18Z – claude:sonnet:implementer:implementer – shell_pid=3616 – Started implementation via action command
+- 2026-06-11T14:41:55Z – claude:sonnet:implementer:implementer – shell_pid=3616 – WP04 complete: Program.cs, ImportCommand, ResetCommand, Spectre.Console progress, exit codes 0/1/2
