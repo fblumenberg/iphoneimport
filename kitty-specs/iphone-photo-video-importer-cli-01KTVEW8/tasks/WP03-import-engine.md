@@ -17,6 +17,8 @@ subtasks:
 - T012
 - T013
 - T014
+agent: "claude"
+shell_pid: "1468"
 history:
 - date: '2026-06-11'
   event: Created
@@ -328,3 +330,7 @@ public sealed class FileImporter : IFileImporter
 ## Reviewer Guidance
 
 Run through the "Individual File Import Failure" user scenario from spec.md manually (simulate by injecting a mock that throws on file 2 of 3). Confirm the `WARN` output appears, the run completes, and the history does not contain the failed file.
+
+## Activity Log
+
+- 2026-06-11T14:31:34Z – claude – shell_pid=1468 – Started implementation via action command
