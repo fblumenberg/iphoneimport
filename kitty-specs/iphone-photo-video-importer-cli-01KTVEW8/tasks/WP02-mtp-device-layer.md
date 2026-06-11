@@ -273,3 +273,4 @@ With a physical iPhone connected: run the tool under a debugger and confirm `Med
 - 2026-06-11T14:19:40Z – claude – shell_pid=15012 – Started review via action command
 - 2026-06-11T14:27:46Z – claude – shell_pid=15012 – Changes requested: DeviceServiceTests.cs is missing (T010 requires 4 DeviceService unit tests)
 - 2026-06-11T14:28:26Z – claude – shell_pid=8380 – Started implementation via action command
+- 2026-06-11T14:29:47Z – claude – shell_pid=8380 – Cycle 1 fix: added IDeviceListProvider abstraction and DeviceServiceTests
