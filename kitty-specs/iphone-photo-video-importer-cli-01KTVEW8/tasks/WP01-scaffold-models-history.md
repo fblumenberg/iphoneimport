@@ -18,7 +18,8 @@ subtasks:
 - T005
 - T006
 - T007
-shell_pid: '9632'
+shell_pid: "9632"
+agent: "claude"
 history:
 - date: '2026-06-11'
   event: Created
@@ -397,3 +398,7 @@ public sealed class HistoryRepositoryTests : IDisposable
 ## Reviewer Guidance
 
 Verify the `HistoryRepository` atomic write by adding a breakpoint after `WriteAllText` and confirming `history.json.tmp` exists but `history.json` hasn't changed yet.
+
+## Activity Log
+
+- 2026-06-11T14:07:54Z – claude – shell_pid=9632 – Assigned agent via action command
