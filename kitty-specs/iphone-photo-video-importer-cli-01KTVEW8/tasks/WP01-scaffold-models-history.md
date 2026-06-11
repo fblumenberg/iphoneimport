@@ -402,3 +402,4 @@ Verify the `HistoryRepository` atomic write by adding a breakpoint after `WriteA
 ## Activity Log
 
 - 2026-06-11T14:07:54Z – claude – shell_pid=9632 – Assigned agent via action command
+- 2026-06-11T14:10:47Z – claude – shell_pid=9632 – WP01 complete: solution, models, HistoryRepository with atomic write, unit tests. Note: dotnet SDK not installed on this machine — compile verification deferred. Program.cs placeholder committed (WP04 will replace it).
