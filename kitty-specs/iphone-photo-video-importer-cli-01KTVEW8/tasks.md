@@ -10,13 +10,13 @@
 
 | ID | Description | WP | Parallel |
 |----|-------------|-----|---------|
-| T001 | Create solution and project files | WP01 | No |
-| T002 | Add NuGet packages | WP01 | No |
-| T003 | Implement MediaFile model | WP01 | No |
-| T004 | Implement ImportRecord model | WP01 | No |
-| T005 | Implement ImportHistory model | WP01 | No |
-| T006 | Implement HistoryRepository with atomic JSON read/write | WP01 | No |
-| T007 | Unit tests for HistoryRepository | WP01 | No |
+| T001 | Create solution and project files | WP01 | No | [D] |
+| T002 | Add NuGet packages | WP01 | No | [D] |
+| T003 | Implement MediaFile model | WP01 | No | [D] |
+| T004 | Implement ImportRecord model | WP01 | No | [D] |
+| T005 | Implement ImportHistory model | WP01 | No | [D] |
+| T006 | Implement HistoryRepository with atomic JSON read/write | WP01 | No | [D] |
+| T007 | Unit tests for HistoryRepository | WP01 | No | [D] |
 | T008 | Implement DeviceService (WPD device enumeration + error classification) | WP02 | [P] |
 | T009 | Implement MediaFileEnumerator (DCIM tree walk, extension filter) | WP02 | [P] |
 | T010 | Unit tests for DeviceService and MediaFileEnumerator | WP02 | [P] |
@@ -44,13 +44,13 @@
 **Independent test**: `dotnet build` succeeds; `HistoryRepository` unit tests pass; JSON round-trips correctly
 
 **Included subtasks**:
-- [ ] T001 Create solution and project files (WP01)
-- [ ] T002 Add NuGet packages: MediaDevices, System.CommandLine, Spectre.Console (WP01)
-- [ ] T003 Implement MediaFile model (WP01)
-- [ ] T004 Implement ImportRecord model (WP01)
-- [ ] T005 Implement ImportHistory model (WP01)
-- [ ] T006 Implement HistoryRepository with atomic JSON read/write (WP01)
-- [ ] T007 Unit tests for HistoryRepository (WP01)
+- [x] T001 Create solution and project files (WP01)
+- [x] T002 Add NuGet packages: MediaDevices, System.CommandLine, Spectre.Console (WP01)
+- [x] T003 Implement MediaFile model (WP01)
+- [x] T004 Implement ImportRecord model (WP01)
+- [x] T005 Implement ImportHistory model (WP01)
+- [x] T006 Implement HistoryRepository with atomic JSON read/write (WP01)
+- [x] T007 Unit tests for HistoryRepository (WP01)
 
 **Implementation sketch**:
 1. Create `IPhoneImporter.sln` with two projects: `src/IPhoneImporter` (console) and `tests/IPhoneImporter.Tests` (xUnit)
