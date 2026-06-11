@@ -20,10 +20,10 @@
 | T008 | Implement DeviceService (WPD device enumeration + error classification) | WP02 | [D] |
 | T009 | Implement MediaFileEnumerator (DCIM tree walk, extension filter) | WP02 | [D] |
 | T010 | Unit tests for DeviceService and MediaFileEnumerator | WP02 | [D] |
-| T011 | Implement ImportHistoryService (dedup lookup + record) | WP03 | [P] |
-| T012 | Implement FileImporter (copy loop + per-file error resilience) | WP03 | [P] |
-| T013 | Unit tests for ImportHistoryService | WP03 | [P] |
-| T014 | Unit tests for FileImporter error resilience | WP03 | [P] |
+| T011 | Implement ImportHistoryService (dedup lookup + record) | WP03 | [D] |
+| T012 | Implement FileImporter (copy loop + per-file error resilience) | WP03 | [D] |
+| T013 | Unit tests for ImportHistoryService | WP03 | [D] |
+| T014 | Unit tests for FileImporter error resilience | WP03 | [D] |
 | T015 | Wire CLI with System.CommandLine (root + options) | WP04 | No |
 | T016 | Implement ImportCommand (orchestrate scan → filter → copy → summary) | WP04 | No |
 | T017 | Implement ResetCommand | WP04 | No |
@@ -98,10 +98,10 @@
 **Independent test**: Unit tests pass — failed copies do not write to history; successful copies write; skips happen for known DeviceFileIds
 
 **Included subtasks**:
-- [ ] T011 Implement ImportHistoryService (WP03)
-- [ ] T012 Implement FileImporter (WP03)
-- [ ] T013 Unit tests for ImportHistoryService (WP03)
-- [ ] T014 Unit tests for FileImporter error resilience (WP03)
+- [x] T011 Implement ImportHistoryService (WP03)
+- [x] T012 Implement FileImporter (WP03)
+- [x] T013 Unit tests for ImportHistoryService (WP03)
+- [x] T014 Unit tests for FileImporter error resilience (WP03)
 
 **Implementation sketch**:
 1. `ImportHistoryService.cs`: load `HistoryRepository`, build `HashSet<string>` of `DeviceFileId` on construction; `IsAlreadyImported(MediaFile)` checks set; `RecordImport(MediaFile, destPath)` appends record and saves atomically
