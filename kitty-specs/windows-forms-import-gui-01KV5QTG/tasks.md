@@ -10,9 +10,9 @@
 
 | ID   | Description                                                                                     | WP   | Parallel |
 |------|-------------------------------------------------------------------------------------------------|------|----------|
-| T001 | Add `<UseWindowsForms>true</UseWindowsForms>` to IPhoneImporter.csproj                         | WP01 | [P]      |
-| T002 | Create `Infrastructure/UserSettings.cs` with static Load/Save and `%LOCALAPPDATA%` path        | WP01 | [P]      |
-| T003 | Run `dotnet build` to confirm 0 errors 0 warnings after csproj + UserSettings                  | WP01 |          |
+| T001 | Add `<UseWindowsForms>true</UseWindowsForms>` to IPhoneImporter.csproj                         | WP01 | [P]      | [D] |
+| T002 | Create `Infrastructure/UserSettings.cs` with static Load/Save and `%LOCALAPPDATA%` path        | WP01 | [D] |
+| T003 | Run `dotnet build` to confirm 0 errors 0 warnings after csproj + UserSettings                  | WP01 |          | [D] |
 | T004 | Create `Forms/ImportForm.cs` shell with all control field declarations and constructor          | WP02 |          |
 | T005 | Implement `InitializeComponent` layout (TableLayoutPanel, docking, MinimumSize=700×500)        | WP02 |          |
 | T006 | Implement `ValidateInputs` and inline error label display                                       | WP02 |          |
@@ -35,9 +35,9 @@
 
 #### Subtasks
 
-- [ ] T001 Add `<UseWindowsForms>true</UseWindowsForms>` to IPhoneImporter.csproj (WP01)
-- [ ] T002 Create `Infrastructure/UserSettings.cs` with Load/Save (WP01)
-- [ ] T003 Run `dotnet build` to confirm 0 errors 0 warnings (WP01)
+- [x] T001 Add `<UseWindowsForms>true</UseWindowsForms>` to IPhoneImporter.csproj (WP01)
+- [x] T002 Create `Infrastructure/UserSettings.cs` with Load/Save (WP01)
+- [x] T003 Run `dotnet build` to confirm 0 errors 0 warnings (WP01)
 
 #### Implementation sketch
 
