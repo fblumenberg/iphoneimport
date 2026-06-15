@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "mission_slug": "verbose-import-output-mode-01KV57WS",
+  "mission_id": "01KV57WS9EFAJ8EST4ZHP4J93Q",
+  "mission_branch": "kitty/mission-verbose-import-output-mode-01KV57WS",
+  "target_branch": "master",
+  "lanes": [
+    {
+      "lane_id": "lane-a",
+      "wp_ids": [
+        "WP01"
+      ],
+      "write_scope": [
+        "src/IPhoneImporter/Commands/ImportCommand.cs",
+        "src/IPhoneImporter/Program.cs"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "artifact-rendering",
+        "tracker-integration",
+        "workspace"
+      ],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    }
+  ],
+  "computed_at": "2026-06-15T09:05:53.064637+00:00",
+  "computed_from": "dependency_graph+ownership",
+  "planning_artifact_wps": []
+}
