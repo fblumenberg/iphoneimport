@@ -1,7 +1,7 @@
 {
-  "event_count": 1,
-  "last_event_id": "01KV5CPC4A7KEGDQW3BY9MQDTK",
-  "materialized_at": "2026-06-15T10:19:34.410836+00:00",
+  "event_count": 3,
+  "last_event_id": "01KV5CXTYAG68CT3FDFS2EW16V",
+  "materialized_at": "2026-06-15T10:23:38.954634+00:00",
   "mission_number": "",
   "mission_slug": "service-debug-output-mode-01KV5C88",
   "mission_type": "software-dev",
@@ -12,17 +12,17 @@
     "claimed": 0,
     "done": 0,
     "for_review": 0,
-    "in_progress": 0,
+    "in_progress": 1,
     "in_review": 0,
-    "planned": 1
+    "planned": 0
   },
   "work_packages": {
     "WP01": {
-      "actor": "finalize-tasks",
+      "actor": "implement-command",
       "force_count": 1,
-      "lane": "planned",
-      "last_event_id": "01KV5CPC4A7KEGDQW3BY9MQDTK",
-      "last_transition_at": "2026-06-15T10:19:34.410836+00:00"
+      "lane": "in_progress",
+      "last_event_id": "01KV5CXTYAG68CT3FDFS2EW16V",
+      "last_transition_at": "2026-06-15T10:23:38.954634+00:00"
     }
   }
 }

@@ -14,6 +14,9 @@ requirement_refs:
 planning_base_branch: master
 merge_target_branch: master
 branch_strategy: Planning artifacts for this feature were generated on master. During /spec-kitty.implement this WP may branch from a dependency-specific base, but completed changes must merge back into master unless the human explicitly redirects the landing branch.
+base_branch: kitty/mission-service-debug-output-mode-01KV5C88
+base_commit: 9e8fead30bcc73e26263debb2c86781e84a95300
+created_at: '2026-06-15T10:23:38.774563+00:00'
 subtasks:
 - T001
 - T002
@@ -21,6 +24,7 @@ subtasks:
 - T004
 - T005
 - T006
+shell_pid: '7572'
 history:
 - date: '2026-06-15'
   event: created
