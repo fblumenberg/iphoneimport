@@ -10,10 +10,10 @@
 
 | ID   | Description                                             | WP   | Parallel |
 |------|---------------------------------------------------------|------|----------|
-| T001 | Declare `--verbose`/`-v` option in `Program.cs`         | WP01 | —        |
-| T002 | Add `bool verbose` parameter to `ImportCommand.ExecuteAsync` | WP01 | —    |
-| T003 | Verbose scan phase: iterate + print per-file device path | WP01 | —       |
-| T004 | Verbose import phase: bypass progress bar, print source → dest | WP01 | — |
+| T001 | Declare `--verbose`/`-v` option in `Program.cs`         | WP01 | —        | [D] |
+| T002 | Add `bool verbose` parameter to `ImportCommand.ExecuteAsync` | WP01 | —    | [D] |
+| T003 | Verbose scan phase: iterate + print per-file device path | WP01 | —       | [D] |
+| T004 | Verbose import phase: bypass progress bar, print source → dest | WP01 | — | [D] |
 
 ---
 
@@ -28,10 +28,10 @@
 **Estimated prompt size**: ~280 lines
 
 **Included subtasks**:
-- [ ] T001 Declare `--verbose`/`-v` option in `Program.cs` (WP01)
-- [ ] T002 Add `bool verbose` parameter to `ImportCommand.ExecuteAsync` (WP01)
-- [ ] T003 Verbose scan phase: iterate enumerator with `foreach`, print `SCAN  {devicePath}` when verbose (WP01)
-- [ ] T004 Verbose import phase: when verbose, bypass `AnsiConsole.Progress()` and print `{devicePath} → {destPath}` via `onProgress`; use `Markup.Escape` on paths (WP01)
+- [x] T001 Declare `--verbose`/`-v` option in `Program.cs` (WP01)
+- [x] T002 Add `bool verbose` parameter to `ImportCommand.ExecuteAsync` (WP01)
+- [x] T003 Verbose scan phase: iterate enumerator with `foreach`, print `SCAN  {devicePath}` when verbose (WP01)
+- [x] T004 Verbose import phase: when verbose, bypass `AnsiConsole.Progress()` and print `{devicePath} → {destPath}` via `onProgress`; use `Markup.Escape` on paths (WP01)
 
 **Implementation sketch**:
 1. `Program.cs`: define `verboseOption`, add to `rootCommand`, bind in `SetHandler`, pass to `ExecuteAsync`
