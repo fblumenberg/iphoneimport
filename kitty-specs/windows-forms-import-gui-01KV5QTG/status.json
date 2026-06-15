@@ -1,7 +1,7 @@
 {
-  "event_count": 2,
-  "last_event_id": "01KV5RPT9YAW05940C1FZTW50S",
-  "materialized_at": "2026-06-15T13:49:31.838073+00:00",
+  "event_count": 4,
+  "last_event_id": "01KV5RSTA92J7VSZ22NQNAYNV7",
+  "materialized_at": "2026-06-15T13:51:10.153746+00:00",
   "mission_number": "",
   "mission_slug": "windows-forms-import-gui-01KV5QTG",
   "mission_type": "software-dev",
@@ -12,17 +12,17 @@
     "claimed": 0,
     "done": 0,
     "for_review": 0,
-    "in_progress": 0,
+    "in_progress": 1,
     "in_review": 0,
-    "planned": 2
+    "planned": 1
   },
   "work_packages": {
     "WP01": {
-      "actor": "finalize-tasks",
+      "actor": "implement-command",
       "force_count": 1,
-      "lane": "planned",
-      "last_event_id": "01KV5RPT549M4RCVT2KKB2P5PM",
-      "last_transition_at": "2026-06-15T13:49:31.684459+00:00"
+      "lane": "in_progress",
+      "last_event_id": "01KV5RSTA92J7VSZ22NQNAYNV7",
+      "last_transition_at": "2026-06-15T13:51:10.153746+00:00"
     },
     "WP02": {
       "actor": "finalize-tasks",
