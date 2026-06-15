@@ -20,7 +20,8 @@ subtasks:
 - T002
 - T003
 - T004
-shell_pid: '22460'
+shell_pid: "22460"
+agent: "claude:sonnet:orchestrator:orchestrator"
 history:
 - date: '2026-06-15'
   event: created
@@ -361,3 +362,7 @@ private static void DiscoverMediaRoots(IMediaDeviceAdapter device, string path, 
 ```bash
 spec-kitty agent action implement WP01 --agent <name>
 ```
+
+## Activity Log
+
+- 2026-06-15T11:23:05Z – claude:sonnet:orchestrator:orchestrator – shell_pid=22460 – Assigned agent via action command
