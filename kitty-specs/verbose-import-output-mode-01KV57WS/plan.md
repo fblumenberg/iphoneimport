@@ -1,108 +1,154 @@
-# Implementation Plan: [FEATURE]
-*Path: [templates/plan-template.md](templates/plan-template.md)*
+# Implementation Plan: Verbose Import Output Mode
 
+**Branch**: `master` | **Date**: 2026-06-15 | **Spec**: [spec.md](spec.md)
+**Mission**: `verbose-import-output-mode-01KV57WS`
+**Merge target**: `master`
 
-**Branch**: `[###-feature-name]` | **Date**: [DATE] | **Spec**: [link]
-**Input**: Feature specification from `/kitty-specs/[###-feature-name]/spec.md`
-
-**Note**: This template is filled in by the `/spec-kitty.plan` command. See `src/specify_cli/missions/software-dev/command-templates/plan.md` for the execution workflow.
-
-The planner will not begin until all planning questions have been answered—capture those answers in this document before progressing to later phases.
+---
 
 ## Summary
 
-[Extract from feature spec: primary requirement + technical approach from research]
+Add a `--verbose` / `-v` flag to the import command. When active, each discovered file's device path is printed during scanning, and each copied file's source → destination path is printed during import — replacing the Spectre.Console progress bar. The non-verbose path is unchanged. All changes are confined to `Program.cs` and `ImportCommand.cs`; no service-layer modifications required.
+
+---
 
 ## Technical Context
 
-<!--
-  ACTION REQUIRED: Replace the content in this section with the technical details
-  for the project. The structure here is presented in advisory capacity to guide
-  the iteration process.
--->
+**Language/Version**: C# / .NET 10 (net10.0-windows)
+**Primary Dependencies**: System.CommandLine 2.0.0-beta4, Spectre.Console, MediaDevices 1.10.1
+**Storage**: N/A (file copy operation; history in SQLite via `HistoryRepository`)
+**Testing**: No automated test framework currently present in the project
+**Target Platform**: Windows (win-x64 self-contained single-file executable)
+**Performance Goals**: < 1% overhead from verbose flag (NFR-002)
+**Constraints**: Verbose mode must not alter import logic, only output (C-001)
+**Scale/Scope**: Single-user CLI; no concurrency concerns
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [Project-specific test approach or NEEDS CLARIFICATION]
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [single/web/mobile - determines source structure]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+---
 
 ## Charter Check
 
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+No charter file found at `.kittify/charter/charter.md` — section skipped.
 
-[Gates determined based on charter file]
+---
 
 ## Project Structure
 
 ### Documentation (this feature)
 
 ```
-kitty-specs/[###-feature]/
-├── plan.md              # This file (/spec-kitty.plan command output)
-├── research.md          # Phase 0 output (/spec-kitty.plan command)
-├── data-model.md        # Phase 1 output (/spec-kitty.plan command)
-├── quickstart.md        # Phase 1 output (/spec-kitty.plan command)
-├── contracts/           # Phase 1 output (/spec-kitty.plan command)
-└── tasks.md             # Phase 2 output (/spec-kitty.tasks command - NOT created by /spec-kitty.plan)
+kitty-specs/verbose-import-output-mode-01KV57WS/
+├── plan.md              ← this file
+├── research.md          ← Phase 0 output
+├── quickstart.md        ← Phase 1 output
+└── tasks.md             ← Phase 2 output (/spec-kitty.tasks — not yet created)
 ```
 
-### Source Code (repository root)
-<!--
-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
--->
+### Source Code (affected files only)
 
 ```
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
-
-tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+src/IPhoneImporter/
+├── Program.cs                        ← add --verbose/-v option; pass to ExecuteAsync
+└── Commands/
+    └── ImportCommand.cs              ← add bool verbose param; branch scan/import output
 ```
 
-**Structure Decision**: [Document the selected structure and reference the real
-directories captured above]
+No other files require changes.
+
+---
+
+## Architecture Decision
+
+**Verbose output is handled entirely in `ImportCommand`** — the command layer already has access to everything needed:
+
+| Phase | Current code | Verbose change |
+|-------|-------------|----------------|
+| Scan  | `_enumerator.EnumerateFiles(adapter).ToList()` — silent | Iterate with `foreach`, print `file.DevicePath` per file |
+| Import | `AnsiConsole.Progress()` block with a progress bar | Skip progress block; `onProgress` callback prints `devicePath → destPath` |
+
+The destination path formula (`Path.Combine(outputFolder, file.FileName)`) is already known to `ImportCommand`, so no new information needs to cross service boundaries.
+
+**Why no service-layer changes:** `IMediaFileEnumerator`, `MediaFileEnumerator`, `IFileImporter`, and `FileImporter` are all output-agnostic today. Injecting a verbosity concern into them would violate single responsibility and add test surface for a purely presentational feature.
+
+**Progress bar when verbose:** The progress bar is suppressed entirely (option B per user confirmation). The per-file lines are self-describing; a separate bar adds noise.
+
+---
+
+## Phase 0: Research
+
+No unresolved unknowns. See `research.md` for confirmation of key decisions.
+
+---
+
+## Phase 1: Design
+
+### `Program.cs` changes
+
+Add a new `Option<bool>` for `--verbose` / `-v`:
+
+```
+var verboseOption = new Option<bool>(
+    aliases: ["--verbose", "-v"],
+    description: "Print each file path during scan and import",
+    getDefaultValue: () => false);
+```
+
+Add to `rootCommand`. Bind to `SetHandler` and pass through to `importCmd.ExecuteAsync(output.FullName, dryRun, verbose)`.
+
+### `ImportCommand.ExecuteAsync` signature
+
+```
+public async Task<int> ExecuteAsync(string outputFolder, bool dryRun, bool verbose = false)
+```
+
+### Scan phase branching
+
+```
+List<MediaFile> files;
+if (verbose)
+{
+    files = [];
+    foreach (var file in _enumerator.EnumerateFiles(adapter))
+    {
+        AnsiConsole.MarkupLine($"[grey]SCAN[/]  {Markup.Escape(file.DevicePath)}");
+        files.Add(file);
+    }
+}
+else
+{
+    files = _enumerator.EnumerateFiles(adapter).ToList();
+}
+```
+
+### Import phase branching
+
+When `verbose` is false — existing `AnsiConsole.Progress()` block, unchanged.
+
+When `verbose` is true — replace progress block with a direct `Task.Run`:
+
+```
+result = await Task.Run(() =>
+    _importer.Import(
+        files,
+        outputFolder,
+        adapter,
+        dryRun,
+        onProgress: (file, cur, total) =>
+        {
+            var dest = Path.Combine(outputFolder, file.FileName);
+            var prefix = dryRun ? "[cyan]DRY RUN[/] " : string.Empty;
+            AnsiConsole.MarkupLine(
+                $"{prefix}[grey]{Markup.Escape(file.DevicePath)}[/] → [green]{Markup.Escape(dest)}[/]");
+        }));
+```
+
+`Markup.Escape` is used for device and destination paths to guard against Spectre.Console treating special characters (e.g. brackets in filenames) as markup.
+
+### Dry-run + verbose
+
+The `FileImporter` already calls `onProgress` in the dry-run path (line 38), so verbose import lines appear correctly with the `DRY RUN` prefix when both flags are set.
+
+---
 
 ## Complexity Tracking
 
-*Fill ONLY if Charter Check has violations that must be justified*
-
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-|-----------|------------|-------------------------------------|
-| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
-| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |
+No charter violations.
