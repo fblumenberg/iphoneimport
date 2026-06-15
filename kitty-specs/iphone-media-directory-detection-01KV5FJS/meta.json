@@ -1,10 +1,12 @@
 {
   "created_at": "2026-06-15T11:10:04.749947+00:00",
-  "friendly_name": "iphone media directory detection",
+  "friendly_name": "iPhone Media Directory Detection Fix",
   "mission_id": "01KV5FJSGSQQQ5BZYAT2JC0JFJ",
   "mission_number": null,
   "mission_slug": "iphone-media-directory-detection-01KV5FJS",
   "mission_type": "software-dev",
   "slug": "iphone-media-directory-detection-01KV5FJS",
-  "target_branch": "master"
+  "source_description": "Fix iPhone media directory detection: app incorrectly looks for DCIM directory which does not exist on iPhone. Photos are stored under \\Internal Storage in yyyyMM_[_,a-z] subdirectories.",
+  "target_branch": "master",
+  "vcs": "git"
 }
