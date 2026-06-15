@@ -17,7 +17,8 @@ subtasks:
 - T001
 - T002
 - T003
-shell_pid: '24540'
+shell_pid: "24540"
+agent: "claude:sonnet-4-6:implementer:orchestrator"
 history:
 - date: '2026-06-15'
   event: created
@@ -194,3 +195,7 @@ None significant. Both changes are additive and self-contained.
 4. Confirm `Load()` catches all exceptions and returns `new UserSettings()` on failure.
 5. Build output — must show 0 errors, 0 warnings.
 6. `Program.cs` must be unchanged (verify with `git diff HEAD -- src/IPhoneImporter/Program.cs` — should show nothing).
+
+## Activity Log
+
+- 2026-06-15T13:51:12Z – claude:sonnet-4-6:implementer:orchestrator – shell_pid=24540 – Assigned agent via action command
