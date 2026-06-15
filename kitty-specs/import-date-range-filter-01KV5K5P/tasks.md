@@ -10,11 +10,11 @@
 
 | ID   | Description                                                                                   | WP   | Parallel |
 |------|-----------------------------------------------------------------------------------------------|------|----------|
-| T001 | Create `DateRangeFilter.cs` record in `Models/` with `From`, `To`, `Includes()` method       | WP01 | —        |
-| T002 | Update `IMediaFileEnumerator` interface: add `DateRangeFilter? filter = null` parameter       | WP01 | —        |
-| T003 | Extract `ProcessFilePaths` private method in `MediaFileEnumerator.cs`                        | WP01 | —        |
-| T004 | Add `GetYearMonthPrefix` helper; implement directory-level filter path in `EnumerateFiles`    | WP01 | —        |
-| T005 | `dotnet build` — 0 errors, 0 warnings (WP01 verification)                                    | WP01 | —        |
+| T001 | Create `DateRangeFilter.cs` record in `Models/` with `From`, `To`, `Includes()` method       | WP01 | —        | [D] |
+| T002 | Update `IMediaFileEnumerator` interface: add `DateRangeFilter? filter = null` parameter       | WP01 | —        | [D] |
+| T003 | Extract `ProcessFilePaths` private method in `MediaFileEnumerator.cs`                        | WP01 | —        | [D] |
+| T004 | Add `GetYearMonthPrefix` helper; implement directory-level filter path in `EnumerateFiles`    | WP01 | —        | [D] |
+| T005 | `dotnet build` — 0 errors, 0 warnings (WP01 verification)                                    | WP01 | —        | [D] |
 | T006 | Update `ImportCommand.ExecuteAsync` to accept `DateRangeFilter? filter = null`; pass to both enumerator call sites | WP02 | [P] |
 | T007 | Add `--from` and `--to` options to `Program.cs` with `IsValidYearMonth` static helper        | WP02 | [P] |
 | T008 | Add validation logic in SetHandler lambda: bad format → error exit; inverted range → error exit | WP02 | —   |
@@ -34,11 +34,11 @@
 **Estimated prompt size**: ~300 lines
 
 **Included subtasks**:
-- [ ] T001 Create `DateRangeFilter.cs` in `src/IPhoneImporter/Models/` (WP01)
-- [ ] T002 Update `IMediaFileEnumerator.cs`: add `DateRangeFilter? filter = null` to signature (WP01)
-- [ ] T003 Extract `ProcessFilePaths` private method in `MediaFileEnumerator.cs` (WP01)
-- [ ] T004 Add `GetYearMonthPrefix`; implement the `filter != null` directory-level path in `EnumerateFiles` (WP01)
-- [ ] T005 Run `dotnet build` — confirm 0 errors, 0 warnings (WP01)
+- [x] T001 Create `DateRangeFilter.cs` in `src/IPhoneImporter/Models/` (WP01)
+- [x] T002 Update `IMediaFileEnumerator.cs`: add `DateRangeFilter? filter = null` to signature (WP01)
+- [x] T003 Extract `ProcessFilePaths` private method in `MediaFileEnumerator.cs` (WP01)
+- [x] T004 Add `GetYearMonthPrefix`; implement the `filter != null` directory-level path in `EnumerateFiles` (WP01)
+- [x] T005 Run `dotnet build` — confirm 0 errors, 0 warnings (WP01)
 
 **Implementation sketch**:
 1. Create `Models/DateRangeFilter.cs`
