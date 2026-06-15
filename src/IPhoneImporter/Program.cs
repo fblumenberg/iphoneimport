@@ -1,8 +1,25 @@
 using System.CommandLine;
+using System.Runtime.InteropServices;
+using System.Windows.Forms;
 using IPhoneImporter.Commands;
+using IPhoneImporter.Forms;
 using IPhoneImporter.Infrastructure;
 using IPhoneImporter.Models;
 using IPhoneImporter.Services;
+
+// Suppress console window in GUI mode (OutputType stays Exe)
+[DllImport("kernel32.dll")] static extern bool FreeConsole();
+
+if (args.Length == 0)
+{
+    FreeConsole();
+    Application.EnableVisualStyles();
+    Application.SetCompatibleTextRenderingDefault(false);
+    Application.Run(new ImportForm());
+    return 0;
+}
+
+// --- existing CLI code unchanged from this point ---
 
 var outputOption = new Option<DirectoryInfo?>(
     aliases: ["--output", "-o"],

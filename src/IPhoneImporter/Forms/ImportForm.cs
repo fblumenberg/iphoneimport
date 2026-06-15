@@ -1,0 +1,252 @@
+using System.Runtime.InteropServices;
+using IPhoneImporter.Exceptions;
+using IPhoneImporter.Infrastructure;
+using IPhoneImporter.Models;
+using IPhoneImporter.Services;
+
+namespace IPhoneImporter.Forms;
+
+public sealed class ImportForm : Form
+{
+    // Controls
+    private TextBox _outputFolderBox = null!;
+    private Button _browseButton = null!;
+    private TextBox _fromBox = null!;
+    private TextBox _toBox = null!;
+    private CheckBox _dryRunCheckBox = null!;
+    private Button _startButton = null!;
+    private Label _errorLabel = null!;
+    private ProgressBar _progressBar = null!;
+    private RichTextBox _logBox = null!;
+
+    public ImportForm()
+    {
+        Text = "iPhone Importer";
+        MinimumSize = new Size(700, 500);
+        Size = new Size(800, 600);
+        InitializeComponent();
+    }
+
+    private void InitializeComponent()
+    {
+        SuspendLayout();
+
+        // --- top panel ---
+        var topPanel = new TableLayoutPanel
+        {
+            Dock = DockStyle.Top,
+            AutoSize = true,
+            Padding = new Padding(8),
+            ColumnCount = 3,
+            RowCount = 4,
+        };
+        topPanel.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));          // label column
+        topPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));     // input column
+        topPanel.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));          // button column
+
+        // Row 0: output folder
+        topPanel.Controls.Add(new Label { Text = "Output folder:", Anchor = AnchorStyles.Left | AnchorStyles.Right, AutoSize = true }, 0, 0);
+        _outputFolderBox = new TextBox { Dock = DockStyle.Fill };
+        topPanel.Controls.Add(_outputFolderBox, 1, 0);
+        _browseButton = new Button { Text = "Browse", AutoSize = true };
+        _browseButton.Click += BrowseButton_Click;
+        topPanel.Controls.Add(_browseButton, 2, 0);
+
+        // Row 1: From / To / Dry run (span column 1 across 2 cells using a nested FlowLayoutPanel)
+        topPanel.Controls.Add(new Label { Text = "From:", AutoSize = true, Anchor = AnchorStyles.Left | AnchorStyles.Right }, 0, 1);
+        var dateRow = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Fill, WrapContents = false };
+        _fromBox = new TextBox { Width = 80, MaxLength = 6, PlaceholderText = "yyyyMM" };
+        _toBox   = new TextBox { Width = 80, MaxLength = 6, PlaceholderText = "yyyyMM" };
+        _dryRunCheckBox = new CheckBox { Text = "Dry run", AutoSize = true, Checked = false };
+        dateRow.Controls.AddRange([_fromBox, new Label { Text = "To:", AutoSize = true, Anchor = AnchorStyles.Left }, _toBox, _dryRunCheckBox]);
+        topPanel.Controls.Add(dateRow, 1, 1);
+        topPanel.SetColumnSpan(dateRow, 2);
+
+        // Row 2: error label
+        _errorLabel = new Label { ForeColor = Color.Red, AutoSize = true, Visible = false, Dock = DockStyle.Fill };
+        topPanel.Controls.Add(_errorLabel, 0, 2);
+        topPanel.SetColumnSpan(_errorLabel, 3);
+
+        // Row 3: Start button
+        _startButton = new Button { Text = "Start", Dock = DockStyle.Fill };
+        _startButton.Click += StartButton_Click;
+        topPanel.Controls.Add(_startButton, 0, 3);
+        topPanel.SetColumnSpan(_startButton, 3);
+
+        // --- progress bar ---
+        _progressBar = new ProgressBar { Dock = DockStyle.Top, Height = 20 };
+
+        // --- log box ---
+        _logBox = new RichTextBox { Dock = DockStyle.Fill, ReadOnly = true, BackColor = SystemColors.Window, Font = new Font("Consolas", 9f) };
+
+        Controls.Add(_logBox);
+        Controls.Add(_progressBar);
+        Controls.Add(topPanel);
+
+        Load += ImportForm_Load;
+        ResumeLayout(true);
+    }
+
+    // --- Validation helpers ---
+
+    private static bool IsValidYearMonth(string s) =>
+        s.Length == 6 && s.All(char.IsDigit) && int.Parse(s[4..]) is >= 1 and <= 12;
+
+    private bool ValidateInputs(out string? outputFolder, out DateRangeFilter? filter)
+    {
+        outputFolder = null;
+        filter = null;
+        _errorLabel.Visible = false;
+
+        var folder = _outputFolderBox.Text.Trim();
+        if (string.IsNullOrEmpty(folder))
+        {
+            _errorLabel.Text = "Output folder is required.";
+            _errorLabel.Visible = true;
+            return false;
+        }
+
+        var from = _fromBox.Text.Trim();
+        var to   = _toBox.Text.Trim();
+
+        if (from.Length > 0 && !IsValidYearMonth(from))
+        {
+            _errorLabel.Text = "From: must be yyyyMM (e.g. 202606).";
+            _errorLabel.Visible = true;
+            return false;
+        }
+        if (to.Length > 0 && !IsValidYearMonth(to))
+        {
+            _errorLabel.Text = "To: must be yyyyMM (e.g. 202606).";
+            _errorLabel.Visible = true;
+            return false;
+        }
+        if (from.Length > 0 && to.Length > 0 && string.CompareOrdinal(from, to) > 0)
+        {
+            _errorLabel.Text = "From must not be later than To.";
+            _errorLabel.Visible = true;
+            return false;
+        }
+
+        outputFolder = folder;
+        filter = (from.Length > 0 || to.Length > 0)
+            ? new DateRangeFilter(from.Length > 0 ? from : null, to.Length > 0 ? to : null)
+            : null;
+        return true;
+    }
+
+    // --- UserSettings ---
+
+    private void ImportForm_Load(object? sender, EventArgs e)
+    {
+        var settings = UserSettings.Load();
+        if (!string.IsNullOrEmpty(settings.LastOutputFolder))
+            _outputFolderBox.Text = settings.LastOutputFolder;
+    }
+
+    private void BrowseButton_Click(object? sender, EventArgs e)
+    {
+        using var dlg = new FolderBrowserDialog { Description = "Select output folder" };
+        if (!string.IsNullOrEmpty(_outputFolderBox.Text))
+            dlg.InitialDirectory = _outputFolderBox.Text;
+        if (dlg.ShowDialog(this) == DialogResult.OK)
+            _outputFolderBox.Text = dlg.SelectedPath;
+    }
+
+    // --- Start button orchestration ---
+
+    private void StartButton_Click(object? sender, EventArgs e)
+    {
+        _errorLabel.Visible = false;
+        if (!ValidateInputs(out var outputFolder, out var filter))
+            return;
+
+        new UserSettings { LastOutputFolder = outputFolder! }.Save();
+
+        _logBox.Clear();
+        _startButton.Enabled = false;
+        _startButton.Text = "Running…";
+        _progressBar.Style = ProgressBarStyle.Marquee;
+        _progressBar.Value = 0;
+
+        var logProgress   = new Progress<string>(AppendLog);
+        var countProgress = new Progress<int>(cur => _progressBar.Value = Math.Min(cur, _progressBar.Maximum));
+
+        _ = Task.Run(() => RunImport(outputFolder!, filter, _dryRunCheckBox.Checked, logProgress, countProgress))
+                .ContinueWith(_ => Invoke(() =>
+                {
+                    _startButton.Enabled = true;
+                    _startButton.Text = "Start";
+                    _progressBar.Style = ProgressBarStyle.Blocks;
+                }));
+    }
+
+    private void AppendLog(string message)
+    {
+        _logBox.AppendText(message + Environment.NewLine);
+        _logBox.ScrollToCaret();
+    }
+
+    // --- Background import ---
+
+    private void RunImport(
+        string outputFolder,
+        DateRangeFilter? filter,
+        bool dryRun,
+        IProgress<string> logProgress,
+        IProgress<int> countProgress)
+    {
+        var repo           = new HistoryRepository();
+        var historyService = new ImportHistoryService(repo);
+        var deviceService  = new DeviceService();
+        var enumerator     = new MediaFileEnumerator();
+        var importer       = new FileImporter(historyService);
+
+        try
+        {
+            using var device = deviceService.Connect();
+            var adapter = new MediaDeviceAdapter(device);
+
+            logProgress.Report("Scanning device…");
+            var files = enumerator.EnumerateFiles(adapter, filter: filter).ToList();
+            logProgress.Report($"Found {files.Count} file(s) — starting import…");
+
+            Invoke(() =>
+            {
+                _progressBar.Style   = ProgressBarStyle.Blocks;
+                _progressBar.Maximum = Math.Max(files.Count, 1);
+                _progressBar.Value   = 0;
+            });
+
+            var result = importer.Import(
+                files,
+                outputFolder,
+                adapter,
+                dryRun,
+                onProgress: (file, cur, _) =>
+                {
+                    var verb = dryRun ? "would copy" : "copied";
+                    logProgress.Report($"{file.FileName} → {verb}");
+                    countProgress.Report(cur);
+                });
+
+            logProgress.Report(
+                $"Done. {result.Copied} copied, {result.Failed} failed, {result.Skipped} skipped.");
+
+            foreach (var (fileName, reason) in result.Failures)
+                logProgress.Report($"WARN: {fileName} — {reason}");
+        }
+        catch (DeviceNotFoundException)
+        {
+            logProgress.Report("Error: no iPhone found. Connect and unlock your iPhone, then try again.");
+        }
+        catch (DeviceAccessDeniedException)
+        {
+            logProgress.Report("Error: access denied. Tap \"Trust\" on the iPhone and try again.");
+        }
+        catch (Exception ex)
+        {
+            logProgress.Report($"Error: {ex.Message}");
+        }
+    }
+}
