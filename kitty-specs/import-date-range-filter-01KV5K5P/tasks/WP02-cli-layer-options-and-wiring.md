@@ -479,3 +479,4 @@ spec-kitty agent action implement WP02 --agent <name>
 - 2026-06-15T12:40:17Z – claude:sonnet:orchestrator:orchestrator – shell_pid=23548 – Started implementation via action command
 - 2026-06-15T12:52:37Z – claude:sonnet:orchestrator:orchestrator – shell_pid=23548 – Ready for review: --from/--to options wired through ImportCommand to enumerator, validation before reset, 0 build errors
 - 2026-06-15T12:52:54Z – claude:sonnet:reviewer:reviewer – shell_pid=24304 – Started review via action command
+- 2026-06-15T13:01:41Z – claude:sonnet:reviewer:reviewer – shell_pid=24304 – Done override: Squash merge ee11ba4 manually committed to master after kitty-specs conflict resolution
