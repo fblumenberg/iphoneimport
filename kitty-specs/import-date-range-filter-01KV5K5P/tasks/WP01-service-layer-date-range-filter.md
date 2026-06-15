@@ -605,3 +605,4 @@ spec-kitty agent action implement WP01 --agent <name>
 - 2026-06-15T12:35:20Z – claude:sonnet:orchestrator:orchestrator – shell_pid=15864 – Service layer complete: DateRangeFilter record, updated interface, directory-level filter with DEBUG SKIP, build clean
 - 2026-06-15T12:35:38Z – claude:sonnet:reviewer:reviewer – shell_pid=2764 – Started review via action command
 - 2026-06-15T12:39:58Z – claude:sonnet:reviewer:reviewer – shell_pid=2764 – Review passed: all DoD criteria met
+- 2026-06-15T13:01:37Z – claude:sonnet:reviewer:reviewer – shell_pid=2764 – Done override: Squash merge ee11ba4 manually committed to master after kitty-specs conflict resolution
