@@ -1,12 +1,12 @@
 {
-  "event_count": 6,
-  "last_event_id": "01KV5A5W2B7KFCERCW1MCED8PX",
-  "materialized_at": "2026-06-15T09:35:36.523541+00:00",
+  "event_count": 7,
+  "last_event_id": "01KV5AAGBQK710PVSVN0C03SWP",
+  "materialized_at": "2026-06-15T09:38:08.375406+00:00",
   "mission_number": "",
   "mission_slug": "verbose-import-output-mode-01KV57WS",
   "mission_type": "software-dev",
   "summary": {
-    "approved": 0,
+    "approved": 1,
     "blocked": 0,
     "canceled": 0,
     "claimed": 0,
@@ -14,15 +14,15 @@
     "for_review": 0,
     "in_progress": 0,
     "in_review": 0,
-    "planned": 1
+    "planned": 0
   },
   "work_packages": {
     "WP01": {
-      "actor": "claude:sonnet:reviewer:reviewer",
-      "force_count": 3,
-      "lane": "planned",
-      "last_event_id": "01KV5A5W2B7KFCERCW1MCED8PX",
-      "last_transition_at": "2026-06-15T09:35:36.523541+00:00"
+      "actor": "user",
+      "force_count": 4,
+      "lane": "approved",
+      "last_event_id": "01KV5AAGBQK710PVSVN0C03SWP",
+      "last_transition_at": "2026-06-15T09:38:08.375406+00:00"
     }
   }
 }
