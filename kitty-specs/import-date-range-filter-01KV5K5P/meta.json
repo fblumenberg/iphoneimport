@@ -1,0 +1,10 @@
+{
+  "created_at": "2026-06-15T12:12:49.627464+00:00",
+  "friendly_name": "import date range filter",
+  "mission_id": "01KV5K5P5R2EMSE5S4TJJB1V9N",
+  "mission_number": null,
+  "mission_slug": "import-date-range-filter-01KV5K5P",
+  "mission_type": "software-dev",
+  "slug": "import-date-range-filter-01KV5K5P",
+  "target_branch": "master"
+}
