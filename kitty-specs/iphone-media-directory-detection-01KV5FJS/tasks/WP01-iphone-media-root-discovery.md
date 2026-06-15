@@ -20,8 +20,8 @@ subtasks:
 - T002
 - T003
 - T004
-shell_pid: "22460"
-agent: "claude:sonnet:orchestrator:orchestrator"
+shell_pid: "11788"
+agent: "claude:sonnet:reviewer:reviewer"
 history:
 - date: '2026-06-15'
   event: created
@@ -367,3 +367,4 @@ spec-kitty agent action implement WP01 --agent <name>
 
 - 2026-06-15T11:23:05Z – claude:sonnet:orchestrator:orchestrator – shell_pid=22460 – Assigned agent via action command
 - 2026-06-15T11:25:57Z – claude:sonnet:orchestrator:orchestrator – shell_pid=22460 – fix(WP01): DiscoverMediaRoots handles both DCIM and Internal Storage; build clean
+- 2026-06-15T11:26:05Z – claude:sonnet:reviewer:reviewer – shell_pid=11788 – Started review via action command
