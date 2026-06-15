@@ -1,7 +1,7 @@
 {
-  "event_count": 7,
-  "last_event_id": "01KV5MQEKQA4D511MEHJBJ6FRW",
-  "materialized_at": "2026-06-15T12:39:58.328024+00:00",
+  "event_count": 9,
+  "last_event_id": "01KV5MR0X3FBGC7WZKZXG1Y829",
+  "materialized_at": "2026-06-15T12:40:17.059029+00:00",
   "mission_number": "",
   "mission_slug": "import-date-range-filter-01KV5K5P",
   "mission_type": "software-dev",
@@ -12,9 +12,9 @@
     "claimed": 0,
     "done": 0,
     "for_review": 0,
-    "in_progress": 0,
+    "in_progress": 1,
     "in_review": 0,
-    "planned": 1
+    "planned": 0
   },
   "work_packages": {
     "WP01": {
@@ -25,11 +25,11 @@
       "last_transition_at": "2026-06-15T12:39:58.328024+00:00"
     },
     "WP02": {
-      "actor": "finalize-tasks",
+      "actor": "claude:sonnet:orchestrator:orchestrator",
       "force_count": 1,
-      "lane": "planned",
-      "last_event_id": "01KV5KTXCV71FS8T33K3R1NN9N",
-      "last_transition_at": "2026-06-15T12:24:23.195678+00:00"
+      "lane": "in_progress",
+      "last_event_id": "01KV5MR0X3FBGC7WZKZXG1Y829",
+      "last_transition_at": "2026-06-15T12:40:17.059029+00:00"
     }
   }
 }
