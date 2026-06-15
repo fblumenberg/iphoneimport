@@ -1,7 +1,7 @@
 {
-  "event_count": 1,
-  "last_event_id": "01KV58FE896TA8093C8J7BZVFN",
-  "materialized_at": "2026-06-15T09:05:52.905230+00:00",
+  "event_count": 3,
+  "last_event_id": "01KV58QV9AK2KMVFRRC3ZEXYRQ",
+  "materialized_at": "2026-06-15T09:10:28.394707+00:00",
   "mission_number": "",
   "mission_slug": "verbose-import-output-mode-01KV57WS",
   "mission_type": "software-dev",
@@ -12,17 +12,17 @@
     "claimed": 0,
     "done": 0,
     "for_review": 0,
-    "in_progress": 0,
+    "in_progress": 1,
     "in_review": 0,
-    "planned": 1
+    "planned": 0
   },
   "work_packages": {
     "WP01": {
-      "actor": "finalize-tasks",
+      "actor": "implement-command",
       "force_count": 1,
-      "lane": "planned",
-      "last_event_id": "01KV58FE896TA8093C8J7BZVFN",
-      "last_transition_at": "2026-06-15T09:05:52.905230+00:00"
+      "lane": "in_progress",
+      "last_event_id": "01KV58QV9AK2KMVFRRC3ZEXYRQ",
+      "last_transition_at": "2026-06-15T09:10:28.394707+00:00"
     }
   }
 }
