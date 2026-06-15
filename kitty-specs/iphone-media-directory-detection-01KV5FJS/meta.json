@@ -2,7 +2,7 @@
   "created_at": "2026-06-15T11:10:04.749947+00:00",
   "friendly_name": "iPhone Media Directory Detection Fix",
   "mission_id": "01KV5FJSGSQQQ5BZYAT2JC0JFJ",
-  "mission_number": null,
+  "mission_number": 4,
   "mission_slug": "iphone-media-directory-detection-01KV5FJS",
   "mission_type": "software-dev",
   "slug": "iphone-media-directory-detection-01KV5FJS",

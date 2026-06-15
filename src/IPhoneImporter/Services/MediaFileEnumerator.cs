@@ -13,8 +13,8 @@ public sealed class MediaFileEnumerator : IMediaFileEnumerator
 
     private static readonly string[] KnownRootFolders =
     [
-        @"\Internal Storage",
-        @"\Phone\DCIM"
+        @"\Internal Storage",   // iPhone: photos stored in yyyyMM_x subdirs (e.g. 202606_a)
+        @"\Phone\DCIM"          // Android
     ];
 
     public IEnumerable<MediaFile> EnumerateFiles(IMediaDeviceAdapter device, Action<string>? onDebug = null)
@@ -58,14 +58,18 @@ public sealed class MediaFileEnumerator : IMediaFileEnumerator
         if (known.Count > 0)
             return known;
 
-        // Known paths missed — walk up to 3 levels from root to find DCIM folders.
+        // Known paths missed — walk up to 3 levels to find media storage roots (DCIM or Internal Storage).
         onDebug?.Invoke(@"DEBUG DISCOVER  starting walk from \");
         var discovered = new List<string>();
-        DiscoverDcim(device, @"\", 0, discovered, onDebug);
+        DiscoverMediaRoots(device, @"\", 0, discovered, onDebug);
+
+        if (discovered.Count == 0)
+            onDebug?.Invoke(@"DEBUG WARN  no media storage root found on device");
+
         return discovered;
     }
 
-    private static void DiscoverDcim(IMediaDeviceAdapter device, string path, int depth,
+    private static void DiscoverMediaRoots(IMediaDeviceAdapter device, string path, int depth,
         List<string> found, Action<string>? onDebug)
     {
         if (depth > 3)
@@ -80,10 +84,11 @@ public sealed class MediaFileEnumerator : IMediaFileEnumerator
             onDebug?.Invoke($"DEBUG WALK  {child}");
 
             var name = Path.GetFileName(child);
-            if (string.Equals(name, "DCIM", StringComparison.OrdinalIgnoreCase))
+            if (string.Equals(name, "DCIM", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(name, "Internal Storage", StringComparison.OrdinalIgnoreCase))
                 found.Add(child);
             else
-                DiscoverDcim(device, child, depth + 1, found, onDebug);
+                DiscoverMediaRoots(device, child, depth + 1, found, onDebug);
         }
     }
 }
