@@ -1,0 +1,10 @@
+{
+  "created_at": "2026-06-15T10:11:54.066276+00:00",
+  "friendly_name": "service debug output mode",
+  "mission_id": "01KV5C88M1MB64XFAJB42G0DZF",
+  "mission_number": null,
+  "mission_slug": "service-debug-output-mode-01KV5C88",
+  "mission_type": "software-dev",
+  "slug": "service-debug-output-mode-01KV5C88",
+  "target_branch": "master"
+}
