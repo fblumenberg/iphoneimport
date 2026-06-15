@@ -13,8 +13,7 @@ public sealed class MediaFileEnumerator : IMediaFileEnumerator
 
     private static readonly string[] KnownRootFolders =
     [
-        @"\Internal Storage\DCIM",
-        @"\Internal Storage\Videos",
+        @"\Internal Storage",
         @"\Phone\DCIM"
     ];
 
