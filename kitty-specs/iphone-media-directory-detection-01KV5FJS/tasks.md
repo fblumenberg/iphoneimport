@@ -10,10 +10,10 @@
 
 | ID   | Description                                                                                       | WP   | Parallel |
 |------|---------------------------------------------------------------------------------------------------|------|----------|
-| T001 | Verify `KnownRootFolders` = `[\Internal Storage, \Phone\DCIM]`; add `yyyyMM_x` comment          | WP01 | —        |
-| T002 | Rename `DiscoverDcim` → `DiscoverMediaRoots`; update call site and comment in `ResolveRoots`     | WP01 | —        |
-| T003 | Add `Internal Storage` to directory name check in `DiscoverMediaRoots`; build verification       | WP01 | —        |
-| T004 | Emit `DEBUG WARN` via `onDebug` in `ResolveRoots` when no media root is found (FR-006)           | WP01 | —        |
+| T001 | Verify `KnownRootFolders` = `[\Internal Storage, \Phone\DCIM]`; add `yyyyMM_x` comment          | WP01 | —        | [D] |
+| T002 | Rename `DiscoverDcim` → `DiscoverMediaRoots`; update call site and comment in `ResolveRoots`     | WP01 | —        | [D] |
+| T003 | Add `Internal Storage` to directory name check in `DiscoverMediaRoots`; build verification       | WP01 | —        | [D] |
+| T004 | Emit `DEBUG WARN` via `onDebug` in `ResolveRoots` when no media root is found (FR-006)           | WP01 | —        | [D] |
 
 ---
 
@@ -28,10 +28,10 @@
 **Estimated prompt size**: ~200 lines
 
 **Included subtasks**:
-- [ ] T001 Verify `KnownRootFolders` = `[\Internal Storage, \Phone\DCIM]`; add `yyyyMM_x` inline comment (WP01)
-- [ ] T002 Rename `DiscoverDcim` → `DiscoverMediaRoots`; update call site and comment in `ResolveRoots` (WP01)
-- [ ] T003 Add `Internal Storage` to name check in `DiscoverMediaRoots`; run `dotnet build` (WP01)
-- [ ] T004 Emit `DEBUG WARN  no media storage root found on device` via `onDebug` in `ResolveRoots` when discovered list is empty (FR-006) (WP01)
+- [x] T001 Verify `KnownRootFolders` = `[\Internal Storage, \Phone\DCIM]`; add `yyyyMM_x` inline comment (WP01)
+- [x] T002 Rename `DiscoverDcim` → `DiscoverMediaRoots`; update call site and comment in `ResolveRoots` (WP01)
+- [x] T003 Add `Internal Storage` to name check in `DiscoverMediaRoots`; run `dotnet build` (WP01)
+- [x] T004 Emit `DEBUG WARN  no media storage root found on device` via `onDebug` in `ResolveRoots` when discovered list is empty (FR-006) (WP01)
 
 **Implementation sketch**:
 1. Open `src/IPhoneImporter/Services/MediaFileEnumerator.cs`
