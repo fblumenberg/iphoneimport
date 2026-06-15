@@ -17,31 +17,49 @@ public sealed class MediaFileEnumerator : IMediaFileEnumerator
         @"\Phone\DCIM"          // Android
     ];
 
-    public IEnumerable<MediaFile> EnumerateFiles(IMediaDeviceAdapter device, Action<string>? onDebug = null)
+    public IEnumerable<MediaFile> EnumerateFiles(
+        IMediaDeviceAdapter device,
+        Action<string>? onDebug = null,
+        DateRangeFilter? filter = null)
     {
         var roots = ResolveRoots(device, onDebug);
 
         foreach (var root in roots)
         {
-            foreach (var filePath in device.EnumerateFiles(root, "*", SearchOption.AllDirectories))
+            if (filter == null)
             {
-                onDebug?.Invoke($"DEBUG FILE  {filePath}");   // BEFORE the extension filter
+                // Unchanged behaviour: recurse into all subdirs from root
+                foreach (var file in ProcessFilePaths(
+                    device.EnumerateFiles(root, "*", SearchOption.AllDirectories), device, onDebug))
+                    yield return file;
+            }
+            else
+            {
+                // Filter active: enumerate subdirs explicitly so we can skip out-of-range dirs
+                // before any file enumeration occurs (C-003).
 
-                var ext = Path.GetExtension(filePath);
-                if (!PhotoVideoExtensions.Contains(ext))
-                    continue;
+                // 1. Files directly in root (no date-subdir layer)
+                foreach (var file in ProcessFilePaths(
+                    device.EnumerateFiles(root, "*", SearchOption.TopDirectoryOnly), device, onDebug))
+                    yield return file;
 
-                var (length, createdAt) = device.GetFileInfo(filePath);
-                var fileName = Path.GetFileName(filePath);
+                // 2. Subdirectories of root — apply date filter
+                IEnumerable<string> subdirs;
+                try { subdirs = device.EnumerateDirectories(root); }
+                catch { subdirs = []; }
 
-                yield return new MediaFile
+                foreach (var subdir in subdirs)
                 {
-                    FileName = fileName,
-                    DevicePath = filePath,
-                    FileSize = length,
-                    CreatedAt = createdAt,
-                    DeviceFileId = MediaFile.BuildId(fileName, length)
-                };
+                    var prefix = GetYearMonthPrefix(Path.GetFileName(subdir));
+                    if (prefix != null && !filter.Includes(prefix))
+                    {
+                        onDebug?.Invoke($"DEBUG SKIP  {subdir}  [date filter]");
+                        continue;
+                    }
+                    foreach (var file in ProcessFilePaths(
+                        device.EnumerateFiles(subdir, "*", SearchOption.AllDirectories), device, onDebug))
+                        yield return file;
+                }
             }
         }
     }
@@ -58,7 +76,6 @@ public sealed class MediaFileEnumerator : IMediaFileEnumerator
         if (known.Count > 0)
             return known;
 
-        // Known paths missed — walk up to 3 levels to find media storage roots (DCIM or Internal Storage).
         onDebug?.Invoke(@"DEBUG DISCOVER  starting walk from \");
         var discovered = new List<string>();
         DiscoverMediaRoots(device, @"\", 0, discovered, onDebug);
@@ -91,4 +108,32 @@ public sealed class MediaFileEnumerator : IMediaFileEnumerator
                 DiscoverMediaRoots(device, child, depth + 1, found, onDebug);
         }
     }
+
+    private static IEnumerable<MediaFile> ProcessFilePaths(
+        IEnumerable<string> filePaths, IMediaDeviceAdapter device, Action<string>? onDebug)
+    {
+        foreach (var filePath in filePaths)
+        {
+            onDebug?.Invoke($"DEBUG FILE  {filePath}");   // BEFORE the extension filter
+
+            var ext = Path.GetExtension(filePath);
+            if (!PhotoVideoExtensions.Contains(ext))
+                continue;
+
+            var (length, createdAt) = device.GetFileInfo(filePath);
+            var fileName = Path.GetFileName(filePath);
+
+            yield return new MediaFile
+            {
+                FileName = fileName,
+                DevicePath = filePath,
+                FileSize = length,
+                CreatedAt = createdAt,
+                DeviceFileId = MediaFile.BuildId(fileName, length)
+            };
+        }
+    }
+
+    private static string? GetYearMonthPrefix(string name) =>
+        name.Length >= 6 && name[..6].All(char.IsDigit) ? name[..6] : null;
 }

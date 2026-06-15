@@ -25,7 +25,7 @@ public sealed class ImportCommand
     }
 
     public async Task<int> ExecuteAsync(string outputFolder, bool dryRun,
-        bool verbose = false, bool debug = false)
+        bool verbose = false, bool debug = false, DateRangeFilter? filter = null)
     {
         var stopwatch = System.Diagnostics.Stopwatch.StartNew();
 
@@ -66,7 +66,7 @@ public sealed class ImportCommand
             if (verbose)
             {
                 files = [];
-                foreach (var file in _enumerator.EnumerateFiles(adapter, onDebug: debugCallback))
+                foreach (var file in _enumerator.EnumerateFiles(adapter, onDebug: debugCallback, filter: filter))
                 {
                     AnsiConsole.MarkupLine($"[grey]SCAN[/]  {Markup.Escape(file.DevicePath)}");
                     files.Add(file);
@@ -74,7 +74,7 @@ public sealed class ImportCommand
             }
             else
             {
-                files = _enumerator.EnumerateFiles(adapter).ToList();
+                files = _enumerator.EnumerateFiles(adapter, filter: filter).ToList();
             }
             int newCount = files.Count(f => !_history.IsAlreadyImported(f));
             int skipCount = files.Count - newCount;

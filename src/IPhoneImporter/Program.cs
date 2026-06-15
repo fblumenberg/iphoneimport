@@ -1,6 +1,7 @@
 using System.CommandLine;
 using IPhoneImporter.Commands;
 using IPhoneImporter.Infrastructure;
+using IPhoneImporter.Models;
 using IPhoneImporter.Services;
 
 var outputOption = new Option<DirectoryInfo?>(
@@ -27,17 +28,45 @@ var debugOption = new Option<bool>(
     description: "Print service-level diagnostics (root probing, directory walk, raw filepaths). Implies --verbose.",
     getDefaultValue: () => false);
 
+var fromOption = new Option<string?>("--from",
+    "Earliest month to include (yyyyMM, inclusive). Directories with an earlier month prefix are skipped.");
+var toOption = new Option<string?>("--to",
+    "Latest month to include (yyyyMM, inclusive). Directories with a later month prefix are skipped.");
+
 var rootCommand = new RootCommand("Import photos and videos from a connected iPhone")
 {
     outputOption,
     dryRunOption,
     resetOption,
     verboseOption,
-    debugOption
+    debugOption,
+    fromOption,
+    toOption
 };
 
-rootCommand.SetHandler(async (output, dryRun, reset, verbose, debug) =>
+static bool IsValidYearMonth(string s) =>
+    s.Length == 6 && s.All(char.IsDigit) && int.Parse(s[4..]) is >= 1 and <= 12;
+
+rootCommand.SetHandler(async (output, dryRun, reset, verbose, debug, from, to) =>
 {
+    if (from != null && !IsValidYearMonth(from))
+    {
+        Console.Error.WriteLine($"Error: --from '{from}' is not a valid yyyyMM value (e.g. 202606).");
+        Environment.Exit(1); return;
+    }
+    if (to != null && !IsValidYearMonth(to))
+    {
+        Console.Error.WriteLine($"Error: --to '{to}' is not a valid yyyyMM value (e.g. 202606).");
+        Environment.Exit(1); return;
+    }
+    if (from != null && to != null && string.CompareOrdinal(from, to) > 0)
+    {
+        Console.Error.WriteLine($"Error: --from ({from}) must not be later than --to ({to}).");
+        Environment.Exit(1); return;
+    }
+
+    DateRangeFilter? filter = (from != null || to != null) ? new DateRangeFilter(from, to) : null;
+
     // Compose services
     var repo = new HistoryRepository();
     var historyService = new ImportHistoryService(repo);
@@ -60,8 +89,8 @@ rootCommand.SetHandler(async (output, dryRun, reset, verbose, debug) =>
     }
 
     var importCmd = new ImportCommand(deviceService, enumerator, importer, historyService);
-    Environment.Exit(await importCmd.ExecuteAsync(output.FullName, dryRun, verbose, debug));
+    Environment.Exit(await importCmd.ExecuteAsync(output.FullName, dryRun, verbose, debug, filter));
 
-}, outputOption, dryRunOption, resetOption, verboseOption, debugOption);
+}, outputOption, dryRunOption, resetOption, verboseOption, debugOption, fromOption, toOption);
 
 return await rootCommand.InvokeAsync(args);
