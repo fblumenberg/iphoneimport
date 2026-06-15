@@ -33,7 +33,8 @@ subtasks:
 - T008
 - T009
 - T010
-shell_pid: '21812'
+shell_pid: "21812"
+agent: "claude:sonnet-4-6:implementer:orchestrator"
 history:
 - date: '2026-06-15'
   event: created
@@ -537,3 +538,7 @@ Must produce `Build succeeded.` with `0 Error(s)` and `0 Warning(s)`.
 7. **Build**: `dotnet build` must show 0 errors, 0 warnings.
 8. **Unchanged files**: confirm via `git diff HEAD -- src/IPhoneImporter/Commands/ src/IPhoneImporter/Services/ src/IPhoneImporter/Models/` — must show nothing.
 9. **Thread safety**: no direct UI-control access from inside `Task.Run` body (except via `Invoke` for the progress-bar mode switch in `RunImport`).
+
+## Activity Log
+
+- 2026-06-15T14:00:03Z – claude:sonnet-4-6:implementer:orchestrator – shell_pid=21812 – Assigned agent via action command
