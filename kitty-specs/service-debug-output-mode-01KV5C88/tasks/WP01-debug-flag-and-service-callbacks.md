@@ -24,7 +24,8 @@ subtasks:
 - T004
 - T005
 - T006
-shell_pid: '7572'
+shell_pid: "7572"
+agent: "claude:sonnet:orchestrator:orchestrator"
 history:
 - date: '2026-06-15'
   event: created
@@ -415,3 +416,7 @@ rootCommand.SetHandler(async (output, dryRun, reset, verbose) =>
 ```bash
 spec-kitty agent action implement WP01 --agent <name>
 ```
+
+## Activity Log
+
+- 2026-06-15T10:23:41Z – claude:sonnet:orchestrator:orchestrator – shell_pid=7572 – Assigned agent via action command
