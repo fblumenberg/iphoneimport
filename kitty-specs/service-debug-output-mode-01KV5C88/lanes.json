@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "mission_slug": "service-debug-output-mode-01KV5C88",
+  "mission_id": "01KV5C88M1MB64XFAJB42G0DZF",
+  "mission_branch": "kitty/mission-service-debug-output-mode-01KV5C88",
+  "target_branch": "master",
+  "lanes": [
+    {
+      "lane_id": "lane-a",
+      "wp_ids": [
+        "WP01"
+      ],
+      "write_scope": [
+        "src/IPhoneImporter/Commands/ImportCommand.cs",
+        "src/IPhoneImporter/Program.cs",
+        "src/IPhoneImporter/Services/IMediaFileEnumerator.cs",
+        "src/IPhoneImporter/Services/MediaFileEnumerator.cs"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "artifact-rendering",
+        "tracker-integration",
+        "workspace"
+      ],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    }
+  ],
+  "computed_at": "2026-06-15T10:19:34.575021+00:00",
+  "computed_from": "dependency_graph+ownership",
+  "planning_artifact_wps": []
+}
