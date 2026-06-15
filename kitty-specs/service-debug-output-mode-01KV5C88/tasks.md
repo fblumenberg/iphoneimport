@@ -10,12 +10,12 @@
 
 | ID   | Description                                                                 | WP   | Parallel |
 |------|-----------------------------------------------------------------------------|------|----------|
-| T001 | Add `Action<string>? onDebug` to `IMediaFileEnumerator.EnumerateFiles`      | WP01 | —        |
-| T002 | Thread `onDebug` through `MediaFileEnumerator.EnumerateFiles`; emit `DEBUG FILE` per raw path | WP01 | — |
-| T003 | Thread `onDebug` through `ResolveRoots`; emit root probe and discovery fallback events | WP01 | — |
-| T004 | Thread `onDebug` through `DiscoverDcim`; emit `DEBUG WALK` per directory    | WP01 | —        |
-| T005 | Add `--debug` option to `Program.cs`; wire through `SetHandler`             | WP01 | [P] T001 |
-| T006 | Add `bool debug` to `ImportCommand.ExecuteAsync`; force verbose; wire `debugCallback` | WP01 | — |
+| T001 | Add `Action<string>? onDebug` to `IMediaFileEnumerator.EnumerateFiles`      | WP01 | —        | [D] |
+| T002 | Thread `onDebug` through `MediaFileEnumerator.EnumerateFiles`; emit `DEBUG FILE` per raw path | WP01 | — | [D] |
+| T003 | Thread `onDebug` through `ResolveRoots`; emit root probe and discovery fallback events | WP01 | — | [D] |
+| T004 | Thread `onDebug` through `DiscoverDcim`; emit `DEBUG WALK` per directory    | WP01 | —        | [D] |
+| T005 | Add `--debug` option to `Program.cs`; wire through `SetHandler`             | WP01 | [P] T001 | [D] |
+| T006 | Add `bool debug` to `ImportCommand.ExecuteAsync`; force verbose; wire `debugCallback` | WP01 | — | [D] |
 
 ---
 
@@ -30,12 +30,12 @@
 **Estimated prompt size**: ~380 lines
 
 **Included subtasks**:
-- [ ] T001 Add `Action<string>? onDebug` to `IMediaFileEnumerator.EnumerateFiles` (WP01)
-- [ ] T002 Thread `onDebug` through `MediaFileEnumerator.EnumerateFiles`; emit `DEBUG FILE` per raw path before extension filter (WP01)
-- [ ] T003 Thread `onDebug` through `ResolveRoots`; emit root probe result and discovery fallback announcement (WP01)
-- [ ] T004 Thread `onDebug` through `DiscoverDcim`; emit `DEBUG WALK` per directory visited (WP01)
-- [ ] T005 Add `--debug` option to `Program.cs`; bind in `SetHandler`; pass to `ExecuteAsync` (WP01)
-- [ ] T006 Add `bool debug` to `ImportCommand.ExecuteAsync`; force `verbose = true` when debug; construct `debugCallback`; pass to enumerator (WP01)
+- [x] T001 Add `Action<string>? onDebug` to `IMediaFileEnumerator.EnumerateFiles` (WP01)
+- [x] T002 Thread `onDebug` through `MediaFileEnumerator.EnumerateFiles`; emit `DEBUG FILE` per raw path before extension filter (WP01)
+- [x] T003 Thread `onDebug` through `ResolveRoots`; emit root probe result and discovery fallback announcement (WP01)
+- [x] T004 Thread `onDebug` through `DiscoverDcim`; emit `DEBUG WALK` per directory visited (WP01)
+- [x] T005 Add `--debug` option to `Program.cs`; bind in `SetHandler`; pass to `ExecuteAsync` (WP01)
+- [x] T006 Add `bool debug` to `ImportCommand.ExecuteAsync`; force `verbose = true` when debug; construct `debugCallback`; pass to enumerator (WP01)
 
 **Implementation sketch**:
 1. Update `IMediaFileEnumerator.cs` interface (T001)
