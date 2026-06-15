@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "mission_slug": "iphone-media-directory-detection-01KV5FJS",
+  "mission_id": "01KV5FJSGSQQQ5BZYAT2JC0JFJ",
+  "mission_branch": "kitty/mission-iphone-media-directory-detection-01KV5FJS",
+  "target_branch": "master",
+  "lanes": [
+    {
+      "lane_id": "lane-a",
+      "wp_ids": [
+        "WP01"
+      ],
+      "write_scope": [
+        "src/IPhoneImporter/Services/MediaFileEnumerator.cs"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "workspace"
+      ],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    }
+  ],
+  "computed_at": "2026-06-15T11:20:59.027962+00:00",
+  "computed_from": "dependency_graph+ownership",
+  "planning_artifact_wps": []
+}
