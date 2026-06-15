@@ -22,15 +22,21 @@ var verboseOption = new Option<bool>(
     description: "Print each file's device path during scan and source→destination path during import",
     getDefaultValue: () => false);
 
+var debugOption = new Option<bool>(
+    name: "--debug",
+    description: "Print service-level diagnostics (root probing, directory walk, raw filepaths). Implies --verbose.",
+    getDefaultValue: () => false);
+
 var rootCommand = new RootCommand("Import photos and videos from a connected iPhone")
 {
     outputOption,
     dryRunOption,
     resetOption,
-    verboseOption
+    verboseOption,
+    debugOption
 };
 
-rootCommand.SetHandler(async (output, dryRun, reset, verbose) =>
+rootCommand.SetHandler(async (output, dryRun, reset, verbose, debug) =>
 {
     // Compose services
     var repo = new HistoryRepository();
@@ -54,8 +60,8 @@ rootCommand.SetHandler(async (output, dryRun, reset, verbose) =>
     }
 
     var importCmd = new ImportCommand(deviceService, enumerator, importer, historyService);
-    Environment.Exit(await importCmd.ExecuteAsync(output.FullName, dryRun, verbose));
+    Environment.Exit(await importCmd.ExecuteAsync(output.FullName, dryRun, verbose, debug));
 
-}, outputOption, dryRunOption, resetOption, verboseOption);
+}, outputOption, dryRunOption, resetOption, verboseOption, debugOption);
 
 return await rootCommand.InvokeAsync(args);

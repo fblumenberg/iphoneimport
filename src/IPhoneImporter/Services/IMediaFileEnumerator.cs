@@ -4,5 +4,5 @@ namespace IPhoneImporter.Services;
 
 public interface IMediaFileEnumerator
 {
-    IEnumerable<MediaFile> EnumerateFiles(IMediaDeviceAdapter device);
+    IEnumerable<MediaFile> EnumerateFiles(IMediaDeviceAdapter device, Action<string>? onDebug = null);
 }

@@ -18,14 +18,16 @@ public sealed class MediaFileEnumerator : IMediaFileEnumerator
         @"\Phone\DCIM"
     ];
 
-    public IEnumerable<MediaFile> EnumerateFiles(IMediaDeviceAdapter device)
+    public IEnumerable<MediaFile> EnumerateFiles(IMediaDeviceAdapter device, Action<string>? onDebug = null)
     {
-        var roots = ResolveRoots(device);
+        var roots = ResolveRoots(device, onDebug);
 
         foreach (var root in roots)
         {
             foreach (var filePath in device.EnumerateFiles(root, "*", SearchOption.AllDirectories))
             {
+                onDebug?.Invoke($"DEBUG FILE  {filePath}");   // BEFORE the extension filter
+
                 var ext = Path.GetExtension(filePath);
                 if (!PhotoVideoExtensions.Contains(ext))
                     continue;
@@ -45,19 +47,27 @@ public sealed class MediaFileEnumerator : IMediaFileEnumerator
         }
     }
 
-    private static List<string> ResolveRoots(IMediaDeviceAdapter device)
+    private static List<string> ResolveRoots(IMediaDeviceAdapter device, Action<string>? onDebug)
     {
-        var known = KnownRootFolders.Where(device.DirectoryExists).ToList();
+        var known = new List<string>();
+        foreach (var folder in KnownRootFolders)
+        {
+            var exists = device.DirectoryExists(folder);
+            onDebug?.Invoke($"DEBUG ROOT  {folder}  [{(exists ? "found" : "not found")}]");
+            if (exists) known.Add(folder);
+        }
         if (known.Count > 0)
             return known;
 
         // Known paths missed — walk up to 3 levels from root to find DCIM folders.
+        onDebug?.Invoke(@"DEBUG DISCOVER  starting walk from \");
         var discovered = new List<string>();
-        DiscoverDcim(device, @"\", 0, discovered);
+        DiscoverDcim(device, @"\", 0, discovered, onDebug);
         return discovered;
     }
 
-    private static void DiscoverDcim(IMediaDeviceAdapter device, string path, int depth, List<string> found)
+    private static void DiscoverDcim(IMediaDeviceAdapter device, string path, int depth,
+        List<string> found, Action<string>? onDebug)
     {
         if (depth > 3)
             return;
@@ -68,11 +78,13 @@ public sealed class MediaFileEnumerator : IMediaFileEnumerator
 
         foreach (var child in children)
         {
+            onDebug?.Invoke($"DEBUG WALK  {child}");
+
             var name = Path.GetFileName(child);
             if (string.Equals(name, "DCIM", StringComparison.OrdinalIgnoreCase))
                 found.Add(child);
             else
-                DiscoverDcim(device, child, depth + 1, found);
+                DiscoverDcim(device, child, depth + 1, found, onDebug);
         }
     }
 }

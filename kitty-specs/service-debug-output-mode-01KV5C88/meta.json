@@ -2,7 +2,7 @@
   "created_at": "2026-06-15T10:11:54.066276+00:00",
   "friendly_name": "Service Debug Output Mode",
   "mission_id": "01KV5C88M1MB64XFAJB42G0DZF",
-  "mission_number": null,
+  "mission_number": 3,
   "mission_slug": "service-debug-output-mode-01KV5C88",
   "mission_type": "software-dev",
   "slug": "service-debug-output-mode-01KV5C88",

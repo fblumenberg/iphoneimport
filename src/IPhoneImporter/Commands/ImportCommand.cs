@@ -24,7 +24,8 @@ public sealed class ImportCommand
         _history = history;
     }
 
-    public async Task<int> ExecuteAsync(string outputFolder, bool dryRun, bool verbose = false)
+    public async Task<int> ExecuteAsync(string outputFolder, bool dryRun,
+        bool verbose = false, bool debug = false)
     {
         var stopwatch = System.Diagnostics.Stopwatch.StartNew();
 
@@ -32,6 +33,12 @@ public sealed class ImportCommand
             AnsiConsole.MarkupLine("[cyan]DRY RUN:[/] No files will be copied.");
 
         AnsiConsole.MarkupLine("[grey]Scanning iPhone...[/]");
+
+        if (debug) verbose = true;
+
+        Action<string>? debugCallback = debug
+            ? msg => AnsiConsole.MarkupLine($"[grey]{Markup.Escape(msg)}[/]")
+            : null;
 
         // Step 1: Connect to device (fatal if fails)
         MediaDevices.MediaDevice? device = null;
@@ -59,7 +66,7 @@ public sealed class ImportCommand
             if (verbose)
             {
                 files = [];
-                foreach (var file in _enumerator.EnumerateFiles(adapter))
+                foreach (var file in _enumerator.EnumerateFiles(adapter, onDebug: debugCallback))
                 {
                     AnsiConsole.MarkupLine($"[grey]SCAN[/]  {Markup.Escape(file.DevicePath)}");
                     files.Add(file);
