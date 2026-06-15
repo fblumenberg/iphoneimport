@@ -8,6 +8,7 @@ requirement_refs:
 - FR-003
 - FR-004
 - FR-005
+- FR-006
 planning_base_branch: master
 merge_target_branch: master
 branch_strategy: Planning artifacts for this feature were generated on master. During /spec-kitty.implement this WP may branch from a dependency-specific base, but completed changes must merge back into master unless the human explicitly redirects the landing branch.
@@ -15,6 +16,7 @@ subtasks:
 - T001
 - T002
 - T003
+- T004
 history:
 - date: '2026-06-15'
   event: created
@@ -296,6 +298,35 @@ private static void DiscoverMediaRoots(IMediaDeviceAdapter device, string path, 
 
 ---
 
+---
+
+## Subtask T004 — Warn via `onDebug` when no media root is found
+
+**Purpose**: Satisfy FR-006 (human-readable message when no storage root is located) without touching the command layer. The warning is emitted through the existing `onDebug` callback so it appears in `--debug` output.
+
+**Steps**:
+
+1. In `ResolveRoots`, after `DiscoverMediaRoots` returns, add a warning if the result is empty:
+
+   ```csharp
+   DiscoverMediaRoots(device, @"\", 0, discovered, onDebug);
+
+   if (discovered.Count == 0)
+       onDebug?.Invoke(@"DEBUG WARN  no media storage root found on device");
+
+   return discovered;
+   ```
+
+2. The warning is only visible in `--debug` mode (the callback is null otherwise) — this is intentional. It aids diagnosis without changing normal-mode output.
+
+**Files**: `src/IPhoneImporter/Services/MediaFileEnumerator.cs`
+
+**Validation**:
+- [ ] When both `KnownRootFolders` entries are absent AND `DiscoverMediaRoots` finds nothing, a `DEBUG WARN` line appears in `--debug` output
+- [ ] When roots ARE found, no `DEBUG WARN` line appears
+
+---
+
 ## Definition of Done
 
 - [ ] `dotnet build src/IPhoneImporter/IPhoneImporter.csproj` — 0 errors, 0 warnings
@@ -303,6 +334,7 @@ private static void DiscoverMediaRoots(IMediaDeviceAdapter device, string path, 
 - [ ] No occurrence of `DiscoverDcim` in the file
 - [ ] `DiscoverMediaRoots` checks both `DCIM` and `Internal Storage` (OrdinalIgnoreCase)
 - [ ] `ResolveRoots` comment updated to "media storage roots (DCIM or Internal Storage)"
+- [ ] `DEBUG WARN  no media storage root found on device` emitted via `onDebug` when `discovered` is empty
 
 ## Risks
 
