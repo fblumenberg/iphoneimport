@@ -22,7 +22,7 @@ subtasks:
 - T003
 - T004
 - T005
-shell_pid: '15864'
+shell_pid: "15864"
 history: []
 authoritative_surface: src/IPhoneImporter/
 execution_mode: code_change
@@ -31,6 +31,7 @@ owned_files:
 - src/IPhoneImporter/Services/IMediaFileEnumerator.cs
 - src/IPhoneImporter/Services/MediaFileEnumerator.cs
 tags: []
+agent: "claude:sonnet:orchestrator:orchestrator"
 ---
 
 # WP01 — Service Layer: DateRangeFilter Model and Enumerator
@@ -597,3 +598,7 @@ public sealed class MediaFileEnumerator : IMediaFileEnumerator
 ```bash
 spec-kitty agent action implement WP01 --agent <name>
 ```
+
+## Activity Log
+
+- 2026-06-15T12:30:40Z – claude:sonnet:orchestrator:orchestrator – shell_pid=15864 – Assigned agent via action command
