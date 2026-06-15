@@ -21,7 +21,7 @@ requirement_refs:
 - NFR-003
 planning_base_branch: master
 merge_target_branch: master
-branch_strategy: worktree
+branch_strategy: Planning artifacts for this feature were generated on master. During /spec-kitty.implement this WP may branch from a dependency-specific base, but completed changes must merge back into master unless the human explicitly redirects the landing branch.
 subtasks:
 - T004
 - T005

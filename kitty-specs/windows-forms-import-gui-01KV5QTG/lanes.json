@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "mission_slug": "windows-forms-import-gui-01KV5QTG",
+  "mission_id": "01KV5QTGX41V5AT70DEMER0TC1",
+  "mission_branch": "kitty/mission-windows-forms-import-gui-01KV5QTG",
+  "target_branch": "master",
+  "lanes": [
+    {
+      "lane_id": "lane-a",
+      "wp_ids": [
+        "WP01"
+      ],
+      "write_scope": [
+        "src/IPhoneImporter/IPhoneImporter.csproj",
+        "src/IPhoneImporter/Infrastructure/UserSettings.cs"
+      ],
+      "predicted_surfaces": [
+        "api"
+      ],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    },
+    {
+      "lane_id": "lane-b",
+      "wp_ids": [
+        "WP02"
+      ],
+      "write_scope": [
+        "src/IPhoneImporter/Forms/ImportForm.cs",
+        "src/IPhoneImporter/Program.cs"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "app-shell",
+        "artifact-rendering",
+        "legacy-cleanup",
+        "tracker-integration"
+      ],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    }
+  ],
+  "computed_at": "2026-06-15T13:49:31.854126+00:00",
+  "computed_from": "dependency_graph+ownership",
+  "planning_artifact_wps": []
+}
