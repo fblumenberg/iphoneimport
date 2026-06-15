@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "mission_slug": "import-date-range-filter-01KV5K5P",
+  "mission_id": "01KV5K5P5R2EMSE5S4TJJB1V9N",
+  "mission_branch": "kitty/mission-import-date-range-filter-01KV5K5P",
+  "target_branch": "master",
+  "lanes": [
+    {
+      "lane_id": "lane-a",
+      "wp_ids": [
+        "WP01",
+        "WP02"
+      ],
+      "write_scope": [
+        "src/IPhoneImporter/Commands/ImportCommand.cs",
+        "src/IPhoneImporter/Models/DateRangeFilter.cs",
+        "src/IPhoneImporter/Program.cs",
+        "src/IPhoneImporter/Services/IMediaFileEnumerator.cs",
+        "src/IPhoneImporter/Services/MediaFileEnumerator.cs"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "app-shell",
+        "tracker-integration",
+        "workspace"
+      ],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    }
+  ],
+  "computed_at": "2026-06-15T12:24:23.218820+00:00",
+  "computed_from": "dependency_graph+ownership",
+  "planning_artifact_wps": [],
+  "collapse_report": {
+    "events": [
+      {
+        "wp_a": "WP02",
+        "wp_b": "WP01",
+        "rule": "dependency",
+        "evidence": "WP02 depends on WP01"
+      }
+    ],
+    "total_merges": 1,
+    "independent_wps_collapsed": 0,
+    "by_rule": {
+      "dependency": 1
+    }
+  }
+}
