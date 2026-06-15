@@ -1,7 +1,7 @@
 {
-  "event_count": 1,
-  "last_event_id": "01KV5G6T7QYN366H5ZHE73GER5",
-  "materialized_at": "2026-06-15T11:20:58.871078+00:00",
+  "event_count": 3,
+  "last_event_id": "01KV5GAM7JWAHMBPKWF1TBDD14",
+  "materialized_at": "2026-06-15T11:23:03.794588+00:00",
   "mission_number": "",
   "mission_slug": "iphone-media-directory-detection-01KV5FJS",
   "mission_type": "software-dev",
@@ -12,17 +12,17 @@
     "claimed": 0,
     "done": 0,
     "for_review": 0,
-    "in_progress": 0,
+    "in_progress": 1,
     "in_review": 0,
-    "planned": 1
+    "planned": 0
   },
   "work_packages": {
     "WP01": {
-      "actor": "finalize-tasks",
+      "actor": "implement-command",
       "force_count": 1,
-      "lane": "planned",
-      "last_event_id": "01KV5G6T7QYN366H5ZHE73GER5",
-      "last_transition_at": "2026-06-15T11:20:58.871078+00:00"
+      "lane": "in_progress",
+      "last_event_id": "01KV5GAM7JWAHMBPKWF1TBDD14",
+      "last_transition_at": "2026-06-15T11:23:03.794588+00:00"
     }
   }
 }

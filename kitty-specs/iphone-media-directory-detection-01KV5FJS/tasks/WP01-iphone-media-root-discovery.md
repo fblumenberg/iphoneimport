@@ -12,11 +12,15 @@ requirement_refs:
 planning_base_branch: master
 merge_target_branch: master
 branch_strategy: Planning artifacts for this feature were generated on master. During /spec-kitty.implement this WP may branch from a dependency-specific base, but completed changes must merge back into master unless the human explicitly redirects the landing branch.
+base_branch: kitty/mission-iphone-media-directory-detection-01KV5FJS
+base_commit: 05273e185bcdb0c010ad4cce883b5bc575fd39ff
+created_at: '2026-06-15T11:23:03.609347+00:00'
 subtasks:
 - T001
 - T002
 - T003
 - T004
+shell_pid: '22460'
 history:
 - date: '2026-06-15'
   event: created
