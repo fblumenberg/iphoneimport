@@ -20,8 +20,8 @@ subtasks:
 - T002
 - T003
 - T004
-shell_pid: "14560"
-agent: "claude:sonnet:implementer:implementer"
+shell_pid: "18552"
+agent: "claude:sonnet:reviewer:reviewer"
 history:
 - date: '2026-06-15'
   event: created
@@ -296,3 +296,4 @@ spec-kitty agent action implement WP01 --agent <name>
 
 - 2026-06-15T09:10:30Z – claude:sonnet:implementer:implementer – shell_pid=14560 – Assigned agent via action command
 - 2026-06-15T09:19:35Z – claude:sonnet:implementer:implementer – shell_pid=14560 – All subtasks implemented and build passes
+- 2026-06-15T09:19:55Z – claude:sonnet:reviewer:reviewer – shell_pid=18552 – Started review via action command
