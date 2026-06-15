@@ -15,11 +15,11 @@
 | T003 | Extract `ProcessFilePaths` private method in `MediaFileEnumerator.cs`                        | WP01 | —        | [D] |
 | T004 | Add `GetYearMonthPrefix` helper; implement directory-level filter path in `EnumerateFiles`    | WP01 | —        | [D] |
 | T005 | `dotnet build` — 0 errors, 0 warnings (WP01 verification)                                    | WP01 | —        | [D] |
-| T006 | Update `ImportCommand.ExecuteAsync` to accept `DateRangeFilter? filter = null`; pass to both enumerator call sites | WP02 | [P] |
-| T007 | Add `--from` and `--to` options to `Program.cs` with `IsValidYearMonth` static helper        | WP02 | [P] |
-| T008 | Add validation logic in SetHandler lambda: bad format → error exit; inverted range → error exit | WP02 | —   |
-| T009 | Construct `DateRangeFilter` from validated options; update SetHandler to 7-param form; pass filter to `ExecuteAsync` | WP02 | — |
-| T010 | `dotnet build` — 0 errors, 0 warnings; `--help` shows `--from` and `--to` (WP02 verification) | WP02 | — |
+| T006 | Update `ImportCommand.ExecuteAsync` to accept `DateRangeFilter? filter = null`; pass to both enumerator call sites | WP02 | [D] |
+| T007 | Add `--from` and `--to` options to `Program.cs` with `IsValidYearMonth` static helper        | WP02 | [D] |
+| T008 | Add validation logic in SetHandler lambda: bad format → error exit; inverted range → error exit | WP02 | —   | [D] |
+| T009 | Construct `DateRangeFilter` from validated options; update SetHandler to 7-param form; pass filter to `ExecuteAsync` | WP02 | — | [D] |
+| T010 | `dotnet build` — 0 errors, 0 warnings; `--help` shows `--from` and `--to` (WP02 verification) | WP02 | — | [D] |
 
 ---
 
@@ -68,11 +68,11 @@
 **Estimated prompt size**: ~300 lines
 
 **Included subtasks**:
-- [ ] T006 Update `ImportCommand.ExecuteAsync`: add `DateRangeFilter? filter = null`; pass to both enumerator call sites (WP02)
-- [ ] T007 Add `--from` and `--to` `Option<string?>` definitions to `Program.cs`; add `IsValidYearMonth` static helper (WP02)
-- [ ] T008 Add validation block in SetHandler: bad format exits with error; inverted range exits with error (WP02)
-- [ ] T009 Construct `DateRangeFilter(from, to)` when at least one option is non-null; update `SetHandler` to 7-param form; pass `filter` to `ExecuteAsync` (WP02)
-- [ ] T010 Run `dotnet build` — 0 errors, 0 warnings; run `--help` and verify `--from`/`--to` appear (WP02)
+- [x] T006 Update `ImportCommand.ExecuteAsync`: add `DateRangeFilter? filter = null`; pass to both enumerator call sites (WP02)
+- [x] T007 Add `--from` and `--to` `Option<string?>` definitions to `Program.cs`; add `IsValidYearMonth` static helper (WP02)
+- [x] T008 Add validation block in SetHandler: bad format exits with error; inverted range exits with error (WP02)
+- [x] T009 Construct `DateRangeFilter(from, to)` when at least one option is non-null; update `SetHandler` to 7-param form; pass `filter` to `ExecuteAsync` (WP02)
+- [x] T010 Run `dotnet build` — 0 errors, 0 warnings; run `--help` and verify `--from`/`--to` appear (WP02)
 
 **Implementation sketch**:
 1. Update `ImportCommand.ExecuteAsync` signature and its two internal `EnumerateFiles` calls
