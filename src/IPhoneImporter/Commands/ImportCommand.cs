@@ -1,4 +1,5 @@
 using IPhoneImporter.Exceptions;
+using IPhoneImporter.Models;
 using IPhoneImporter.Services;
 using Spectre.Console;
 
@@ -23,7 +24,7 @@ public sealed class ImportCommand
         _history = history;
     }
 
-    public async Task<int> ExecuteAsync(string outputFolder, bool dryRun)
+    public async Task<int> ExecuteAsync(string outputFolder, bool dryRun, bool verbose = false)
     {
         var stopwatch = System.Diagnostics.Stopwatch.StartNew();
 
@@ -54,7 +55,20 @@ public sealed class ImportCommand
             var adapter = new MediaDeviceAdapter(device);
 
             // Step 2: Enumerate files
-            var files = _enumerator.EnumerateFiles(adapter).ToList();
+            List<MediaFile> files;
+            if (verbose)
+            {
+                files = [];
+                foreach (var file in _enumerator.EnumerateFiles(adapter))
+                {
+                    AnsiConsole.MarkupLine($"[grey]SCAN[/]  {Markup.Escape(file.DevicePath)}");
+                    files.Add(file);
+                }
+            }
+            else
+            {
+                files = _enumerator.EnumerateFiles(adapter).ToList();
+            }
             int newCount = files.Count(f => !_history.IsAlreadyImported(f));
             int skipCount = files.Count - newCount;
 
@@ -86,27 +100,46 @@ public sealed class ImportCommand
                 }
             }
 
-            // Step 4: Import with progress bar
+            // Step 4: Import with progress bar or verbose per-file output
             Models.ImportResult result = null!;
 
-            await AnsiConsole.Progress()
-                .AutoClear(false)
-                .Columns(new TaskDescriptionColumn(), new ProgressBarColumn(), new PercentageColumn(), new SpinnerColumn())
-                .StartAsync(async ctx =>
-                {
-                    var task = ctx.AddTask("[green]Importing[/]", maxValue: newCount);
+            if (verbose)
+            {
+                result = await Task.Run(() =>
+                    _importer.Import(
+                        files,
+                        outputFolder,
+                        adapter,
+                        dryRun,
+                        onProgress: (file, cur, total) =>
+                        {
+                            var dest = Path.Combine(outputFolder, file.FileName);
+                            var prefix = dryRun ? "[cyan]DRY RUN[/] " : string.Empty;
+                            AnsiConsole.MarkupLine(
+                                $"{prefix}[grey]{Markup.Escape(file.DevicePath)}[/] → [green]{Markup.Escape(dest)}[/]");
+                        }));
+            }
+            else
+            {
+                await AnsiConsole.Progress()
+                    .AutoClear(false)
+                    .Columns(new TaskDescriptionColumn(), new ProgressBarColumn(), new PercentageColumn(), new SpinnerColumn())
+                    .StartAsync(async ctx =>
+                    {
+                        var task = ctx.AddTask("[green]Importing[/]", maxValue: newCount);
 
-                    result = await Task.Run(() =>
-                        _importer.Import(
-                            files,
-                            outputFolder,
-                            adapter,
-                            dryRun,
-                            onProgress: (file, cur, total) =>
-                            {
-                                task.Increment(1);
-                            }));
-                });
+                        result = await Task.Run(() =>
+                            _importer.Import(
+                                files,
+                                outputFolder,
+                                adapter,
+                                dryRun,
+                                onProgress: (file, cur, total) =>
+                                {
+                                    task.Increment(1);
+                                }));
+                    });
+            }
 
             // Step 5: Print per-file warnings for failures
             foreach (var (fileName, reason) in result.Failures)

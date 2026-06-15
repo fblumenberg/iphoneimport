@@ -17,14 +17,20 @@ var resetOption = new Option<bool>(
     description: "Clear import history (next run will re-import all files)",
     getDefaultValue: () => false);
 
+var verboseOption = new Option<bool>(
+    aliases: ["--verbose", "-v"],
+    description: "Print each file's device path during scan and source→destination path during import",
+    getDefaultValue: () => false);
+
 var rootCommand = new RootCommand("Import photos and videos from a connected iPhone")
 {
     outputOption,
     dryRunOption,
-    resetOption
+    resetOption,
+    verboseOption
 };
 
-rootCommand.SetHandler(async (output, dryRun, reset) =>
+rootCommand.SetHandler(async (output, dryRun, reset, verbose) =>
 {
     // Compose services
     var repo = new HistoryRepository();
@@ -48,8 +54,8 @@ rootCommand.SetHandler(async (output, dryRun, reset) =>
     }
 
     var importCmd = new ImportCommand(deviceService, enumerator, importer, historyService);
-    Environment.Exit(await importCmd.ExecuteAsync(output.FullName, dryRun));
+    Environment.Exit(await importCmd.ExecuteAsync(output.FullName, dryRun, verbose));
 
-}, outputOption, dryRunOption, resetOption);
+}, outputOption, dryRunOption, resetOption, verboseOption);
 
 return await rootCommand.InvokeAsync(args);
