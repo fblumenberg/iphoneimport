@@ -33,8 +33,8 @@ subtasks:
 - T008
 - T009
 - T010
-shell_pid: "21812"
-agent: "claude:sonnet-4-6:implementer:orchestrator"
+shell_pid: "22408"
+agent: "claude:sonnet-4-6:reviewer:reviewer"
 history:
 - date: '2026-06-15'
   event: created
@@ -543,3 +543,4 @@ Must produce `Build succeeded.` with `0 Error(s)` and `0 Warning(s)`.
 
 - 2026-06-15T14:00:03Z – claude:sonnet-4-6:implementer:orchestrator – shell_pid=21812 – Assigned agent via action command
 - 2026-06-15T14:04:24Z – claude:sonnet-4-6:implementer:orchestrator – shell_pid=21812 – Ready for review: ImportForm implemented, Program.cs wired, dotnet build 0 errors
+- 2026-06-15T14:04:48Z – claude:sonnet-4-6:reviewer:reviewer – shell_pid=22408 – Started review via action command
