@@ -22,6 +22,9 @@ requirement_refs:
 planning_base_branch: master
 merge_target_branch: master
 branch_strategy: Planning artifacts for this feature were generated on master. During /spec-kitty.implement this WP may branch from a dependency-specific base, but completed changes must merge back into master unless the human explicitly redirects the landing branch.
+base_branch: kitty/mission-windows-forms-import-gui-01KV5QTG
+base_commit: 7cafe56b5ec74627894be6793775c13c72aa0e78
+created_at: '2026-06-15T14:00:00.845503+00:00'
 subtasks:
 - T004
 - T005
@@ -30,6 +33,7 @@ subtasks:
 - T008
 - T009
 - T010
+shell_pid: '21812'
 history:
 - date: '2026-06-15'
   event: created
