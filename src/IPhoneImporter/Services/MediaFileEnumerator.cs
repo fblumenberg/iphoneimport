@@ -11,7 +11,7 @@ public sealed class MediaFileEnumerator : IMediaFileEnumerator
             ".mp4", ".mov", ".m4v", ".3gp", ".avi"
         };
 
-    private static readonly string[] RootFolders =
+    private static readonly string[] KnownRootFolders =
     [
         @"\Internal Storage\DCIM",
         @"\Internal Storage\Videos",
@@ -20,11 +20,10 @@ public sealed class MediaFileEnumerator : IMediaFileEnumerator
 
     public IEnumerable<MediaFile> EnumerateFiles(IMediaDeviceAdapter device)
     {
-        foreach (var root in RootFolders)
-        {
-            if (!device.DirectoryExists(root))
-                continue;
+        var roots = ResolveRoots(device);
 
+        foreach (var root in roots)
+        {
             foreach (var filePath in device.EnumerateFiles(root, "*", SearchOption.AllDirectories))
             {
                 var ext = Path.GetExtension(filePath);
@@ -43,6 +42,37 @@ public sealed class MediaFileEnumerator : IMediaFileEnumerator
                     DeviceFileId = MediaFile.BuildId(fileName, length)
                 };
             }
+        }
+    }
+
+    private static List<string> ResolveRoots(IMediaDeviceAdapter device)
+    {
+        var known = KnownRootFolders.Where(device.DirectoryExists).ToList();
+        if (known.Count > 0)
+            return known;
+
+        // Known paths missed — walk up to 3 levels from root to find DCIM folders.
+        var discovered = new List<string>();
+        DiscoverDcim(device, @"\", 0, discovered);
+        return discovered;
+    }
+
+    private static void DiscoverDcim(IMediaDeviceAdapter device, string path, int depth, List<string> found)
+    {
+        if (depth > 3)
+            return;
+
+        IEnumerable<string> children;
+        try { children = device.EnumerateDirectories(path); }
+        catch { return; }
+
+        foreach (var child in children)
+        {
+            var name = Path.GetFileName(child);
+            if (string.Equals(name, "DCIM", StringComparison.OrdinalIgnoreCase))
+                found.Add(child);
+            else
+                DiscoverDcim(device, child, depth + 1, found);
         }
     }
 }
