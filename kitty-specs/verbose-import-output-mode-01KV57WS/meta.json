@@ -1,0 +1,10 @@
+{
+  "created_at": "2026-06-15T08:55:43.534813+00:00",
+  "friendly_name": "verbose import output mode",
+  "mission_id": "01KV57WS9EFAJ8EST4ZHP4J93Q",
+  "mission_number": null,
+  "mission_slug": "verbose-import-output-mode-01KV57WS",
+  "mission_type": "software-dev",
+  "slug": "verbose-import-output-mode-01KV57WS",
+  "target_branch": "master"
+}
