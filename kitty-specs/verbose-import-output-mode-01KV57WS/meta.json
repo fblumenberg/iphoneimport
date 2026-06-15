@@ -1,10 +1,12 @@
 {
   "created_at": "2026-06-15T08:55:43.534813+00:00",
-  "friendly_name": "verbose import output mode",
+  "friendly_name": "Verbose Import Output Mode",
   "mission_id": "01KV57WS9EFAJ8EST4ZHP4J93Q",
   "mission_number": null,
   "mission_slug": "verbose-import-output-mode-01KV57WS",
   "mission_type": "software-dev",
   "slug": "verbose-import-output-mode-01KV57WS",
-  "target_branch": "master"
+  "source_description": "Add a --verbose/-v flag to the import command that prints each discovered file's device path and filename during scanning, and prints source → destination path for each file during import.",
+  "target_branch": "master",
+  "vcs": "git"
 }
