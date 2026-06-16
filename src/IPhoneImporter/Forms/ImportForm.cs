@@ -152,7 +152,11 @@ public sealed class ImportForm : Form
 
     private void BrowseButton_Click(object? sender, EventArgs e)
     {
-        using var dlg = new FolderBrowserDialog { Description = "Select output folder" };
+        using var dlg = new FolderBrowserDialog
+        {
+            Description = "Select output folder",
+            UseDescriptionForTitle = true,
+        };
         if (!string.IsNullOrEmpty(_outputFolderBox.Text))
             dlg.InitialDirectory = _outputFolderBox.Text;
         if (dlg.ShowDialog(this) == DialogResult.OK)

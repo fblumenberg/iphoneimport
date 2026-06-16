@@ -13,9 +13,15 @@ using IPhoneImporter.Services;
 if (args.Length == 0)
 {
     FreeConsole();
-    Application.EnableVisualStyles();
-    Application.SetCompatibleTextRenderingDefault(false);
-    Application.Run(new ImportForm());
+    var thread = new Thread(() =>
+    {
+        Application.EnableVisualStyles();
+        Application.SetCompatibleTextRenderingDefault(false);
+        Application.Run(new ImportForm());
+    });
+    thread.SetApartmentState(ApartmentState.STA);
+    thread.Start();
+    thread.Join();
     return 0;
 }
 
