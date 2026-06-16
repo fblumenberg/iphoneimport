@@ -11,8 +11,8 @@ public sealed class ImportForm : Form
     // Controls
     private TextBox _outputFolderBox = null!;
     private Button _browseButton = null!;
-    private TextBox _fromBox = null!;
-    private TextBox _toBox = null!;
+    private DateTimePicker _fromPicker = null!;
+    private DateTimePicker _toPicker = null!;
     private CheckBox _dryRunCheckBox = null!;
     private Button _startButton = null!;
     private Label _errorLabel = null!;
@@ -55,10 +55,10 @@ public sealed class ImportForm : Form
         // Row 1: From / To / Dry run (span column 1 across 2 cells using a nested FlowLayoutPanel)
         topPanel.Controls.Add(new Label { Text = "From:", AutoSize = true, Anchor = AnchorStyles.Left | AnchorStyles.Right }, 0, 1);
         var dateRow = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Fill, WrapContents = false };
-        _fromBox = new TextBox { Width = 80, MaxLength = 6, PlaceholderText = "yyyyMM" };
-        _toBox   = new TextBox { Width = 80, MaxLength = 6, PlaceholderText = "yyyyMM" };
+        _fromPicker = MakeMonthPicker();
+        _toPicker   = MakeMonthPicker();
         _dryRunCheckBox = new CheckBox { Text = "Dry run", AutoSize = true, Checked = false };
-        dateRow.Controls.AddRange([_fromBox, new Label { Text = "To:", AutoSize = true, Anchor = AnchorStyles.Left }, _toBox, _dryRunCheckBox]);
+        dateRow.Controls.AddRange([_fromPicker, new Label { Text = "To:", AutoSize = true, Anchor = AnchorStyles.Left }, _toPicker, _dryRunCheckBox]);
         topPanel.Controls.Add(dateRow, 1, 1);
         topPanel.SetColumnSpan(dateRow, 2);
 
@@ -87,10 +87,18 @@ public sealed class ImportForm : Form
         ResumeLayout(true);
     }
 
-    // --- Validation helpers ---
+    private static DateTimePicker MakeMonthPicker() => new DateTimePicker
+    {
+        Format       = DateTimePickerFormat.Custom,
+        CustomFormat = "MMMM yyyy",
+        ShowCheckBox = true,
+        Checked      = false,
+        Value        = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1),
+        MinDate      = new DateTime(2000, 1, 1),
+        Width        = 160,
+    };
 
-    private static bool IsValidYearMonth(string s) =>
-        s.Length == 6 && s.All(char.IsDigit) && int.Parse(s[4..]) is >= 1 and <= 12;
+    // --- Validation helpers ---
 
     private bool ValidateInputs(out string? outputFolder, out DateRangeFilter? filter)
     {
@@ -106,31 +114,29 @@ public sealed class ImportForm : Form
             return false;
         }
 
-        var from = _fromBox.Text.Trim();
-        var to   = _toBox.Text.Trim();
+        string? from = _fromPicker.Checked
+            ? $"{_fromPicker.Value:yyyyMM}"
+            : null;
 
-        if (from.Length > 0 && !IsValidYearMonth(from))
+        string? to = _toPicker.Checked
+            ? $"{_toPicker.Value:yyyyMM}"
+            : null;
+
+        if (from is not null && to is not null)
         {
-            _errorLabel.Text = "From: must be yyyyMM (e.g. 202606).";
-            _errorLabel.Visible = true;
-            return false;
-        }
-        if (to.Length > 0 && !IsValidYearMonth(to))
-        {
-            _errorLabel.Text = "To: must be yyyyMM (e.g. 202606).";
-            _errorLabel.Visible = true;
-            return false;
-        }
-        if (from.Length > 0 && to.Length > 0 && string.CompareOrdinal(from, to) > 0)
-        {
-            _errorLabel.Text = "From must not be later than To.";
-            _errorLabel.Visible = true;
-            return false;
+            int fromOrd = _fromPicker.Value.Year * 12 + _fromPicker.Value.Month;
+            int toOrd   = _toPicker.Value.Year   * 12 + _toPicker.Value.Month;
+            if (fromOrd > toOrd)
+            {
+                _errorLabel.Text    = "From must not be later than To.";
+                _errorLabel.Visible = true;
+                return false;
+            }
         }
 
         outputFolder = folder;
-        filter = (from.Length > 0 || to.Length > 0)
-            ? new DateRangeFilter(from.Length > 0 ? from : null, to.Length > 0 ? to : null)
+        filter = (from is not null || to is not null)
+            ? new DateRangeFilter(from, to)
             : null;
         return true;
     }
