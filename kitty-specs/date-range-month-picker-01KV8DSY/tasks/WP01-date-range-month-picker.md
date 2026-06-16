@@ -21,8 +21,8 @@ subtasks:
 - T004
 - T005
 - T006
-shell_pid: "19236"
-agent: "claude:sonnet-4-6:implementer:implementer"
+shell_pid: "26900"
+agent: "claude:sonnet-4-6:reviewer:reviewer"
 history:
 - date: '2026-06-16'
   event: created
@@ -306,3 +306,4 @@ Focus review on:
 
 - 2026-06-16T14:47:19Z – claude:sonnet-4-6:implementer:implementer – shell_pid=19236 – Assigned agent via action command
 - 2026-06-16T14:52:56Z – claude:sonnet-4-6:implementer:implementer – shell_pid=19236 – DateTimePicker controls with ShowCheckBox replace yyyyMM text boxes; ValidateInputs rewritten; IsValidYearMonth deleted; build 0 errors 0 warnings
+- 2026-06-16T14:53:15Z – claude:sonnet-4-6:reviewer:reviewer – shell_pid=26900 – Started review via action command
