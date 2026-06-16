@@ -21,7 +21,8 @@ subtasks:
 - T004
 - T005
 - T006
-shell_pid: '19236'
+shell_pid: "19236"
+agent: "claude:sonnet-4-6:implementer:implementer"
 history:
 - date: '2026-06-16'
   event: created
@@ -300,3 +301,7 @@ Focus review on:
 2. `ValidateInputs` — correct null-propagation when picker is unchecked; correct ordinal comparison.
 3. No dead code left (`_fromBox`, `_toBox`, `IsValidYearMonth`).
 4. Build passes cleanly.
+
+## Activity Log
+
+- 2026-06-16T14:47:19Z – claude:sonnet-4-6:implementer:implementer – shell_pid=19236 – Assigned agent via action command
