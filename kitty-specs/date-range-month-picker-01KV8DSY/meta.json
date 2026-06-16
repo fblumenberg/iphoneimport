@@ -1,10 +1,12 @@
 {
   "created_at": "2026-06-16T14:36:45.917132+00:00",
-  "friendly_name": "date range month picker",
+  "friendly_name": "Date Range Month Picker",
   "mission_id": "01KV8DSYSKTVM44XNHBJB7MZNY",
   "mission_number": null,
   "mission_slug": "date-range-month-picker-01KV8DSY",
   "mission_type": "software-dev",
   "slug": "date-range-month-picker-01KV8DSY",
-  "target_branch": "master"
+  "source_description": "Replace the yyyyMM text boxes for From/To date range with month-granularity date picker controls.",
+  "target_branch": "master",
+  "vcs": "git"
 }
