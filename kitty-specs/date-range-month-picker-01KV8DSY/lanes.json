@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "mission_slug": "date-range-month-picker-01KV8DSY",
+  "mission_id": "01KV8DSYSKTVM44XNHBJB7MZNY",
+  "mission_branch": "kitty/mission-date-range-month-picker-01KV8DSY",
+  "target_branch": "master",
+  "lanes": [
+    {
+      "lane_id": "lane-a",
+      "wp_ids": [
+        "WP01"
+      ],
+      "write_scope": [
+        "src/IPhoneImporter/Forms/ImportForm.cs"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "app-shell",
+        "legacy-cleanup"
+      ],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    }
+  ],
+  "computed_at": "2026-06-16T14:45:35.818107+00:00",
+  "computed_from": "dependency_graph+ownership",
+  "planning_artifact_wps": []
+}
