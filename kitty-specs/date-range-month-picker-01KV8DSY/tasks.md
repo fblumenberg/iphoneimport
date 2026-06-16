@@ -10,12 +10,12 @@
 
 | ID   | Description                                                                 | WP   | Parallel |
 |------|-----------------------------------------------------------------------------|------|----------|
-| T001 | Replace `_fromBox`/`_toBox` TextBox field declarations with DateTimePicker  | WP01 | —        |
-| T002 | Add `MakeMonthPicker()` private static factory method                       | WP01 | —        |
-| T003 | Update `InitializeComponent` — swap TextBox controls in dateRow for pickers | WP01 | —        |
-| T004 | Rewrite `ValidateInputs` to read `Checked`/`Value` from pickers             | WP01 | —        |
-| T005 | Delete `IsValidYearMonth` helper (dead code after T004)                     | WP01 | —        |
-| T006 | Build verification — 0 errors, 0 warnings                                  | WP01 | —        |
+| T001 | Replace `_fromBox`/`_toBox` TextBox field declarations with DateTimePicker  | WP01 | —        | [D] |
+| T002 | Add `MakeMonthPicker()` private static factory method                       | WP01 | —        | [D] |
+| T003 | Update `InitializeComponent` — swap TextBox controls in dateRow for pickers | WP01 | —        | [D] |
+| T004 | Rewrite `ValidateInputs` to read `Checked`/`Value` from pickers             | WP01 | —        | [D] |
+| T005 | Delete `IsValidYearMonth` helper (dead code after T004)                     | WP01 | —        | [D] |
+| T006 | Build verification — 0 errors, 0 warnings                                  | WP01 | —        | [D] |
 
 ---
 
@@ -32,12 +32,12 @@ Replace the two `yyyyMM` text boxes in `ImportForm` with `DateTimePicker` contro
 
 ### Subtasks
 
-- [ ] T001 Replace `_fromBox`/`_toBox` TextBox field declarations with DateTimePicker (WP01)
-- [ ] T002 Add `MakeMonthPicker()` private static factory method (WP01)
-- [ ] T003 Update `InitializeComponent` — swap TextBox controls in dateRow for pickers (WP01)
-- [ ] T004 Rewrite `ValidateInputs` to read `Checked`/`Value` from pickers (WP01)
-- [ ] T005 Delete `IsValidYearMonth` helper (dead code after T004) (WP01)
-- [ ] T006 Build verification — 0 errors, 0 warnings (WP01)
+- [x] T001 Replace `_fromBox`/`_toBox` TextBox field declarations with DateTimePicker (WP01)
+- [x] T002 Add `MakeMonthPicker()` private static factory method (WP01)
+- [x] T003 Update `InitializeComponent` — swap TextBox controls in dateRow for pickers (WP01)
+- [x] T004 Rewrite `ValidateInputs` to read `Checked`/`Value` from pickers (WP01)
+- [x] T005 Delete `IsValidYearMonth` helper (dead code after T004) (WP01)
+- [x] T006 Build verification — 0 errors, 0 warnings (WP01)
 
 ### Implementation Notes
 
