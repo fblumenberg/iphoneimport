@@ -7,11 +7,11 @@
 
 | ID | Description | WP | Parallel |
 |------|--------------|----|----------|
-| T001 | Set destination file timestamps from `MediaFile.CreatedAt` in `FileImporter.Import()` | WP01 | |
-| T002 | Unit test: successful import sets Creation/LastWrite time to device `CreatedAt` | WP01 | |
-| T003 | Unit test: file with no device `CreatedAt` keeps copy-time timestamps, still counted as Copied | WP01 | |
-| T004 | Unit test: skipped (already-imported) and failed-download files are unaffected | WP01 | |
-| T005 | Run full test suite + manual quickstart validation | WP01 | |
+| T001 | Set destination file timestamps from `MediaFile.CreatedAt` in `FileImporter.Import()` | WP01 | | [D] |
+| T002 | Unit test: successful import sets Creation/LastWrite time to device `CreatedAt` | WP01 | | [D] |
+| T003 | Unit test: file with no device `CreatedAt` keeps copy-time timestamps, still counted as Copied | WP01 | | [D] |
+| T004 | Unit test: skipped (already-imported) and failed-download files are unaffected | WP01 | | [D] |
+| T005 | Run full test suite + manual quickstart validation | WP01 | | [D] |
 
 ## Work Package Overview
 
@@ -25,11 +25,11 @@ This is a small, single-method bug fix with no natural split — all five subtas
 **Requirements covered**: FR-001, FR-002, FR-003, FR-004, FR-005, NFR-001, C-001, C-002
 
 **Included subtasks**:
-- [ ] T001 Set destination file timestamps from `MediaFile.CreatedAt` in `FileImporter.Import()` (WP01)
-- [ ] T002 Unit test: successful import sets Creation/LastWrite time to device `CreatedAt` (WP01)
-- [ ] T003 Unit test: file with no device `CreatedAt` keeps copy-time timestamps, still counted as Copied (WP01)
-- [ ] T004 Unit test: skipped (already-imported) and failed-download files are unaffected (WP01)
-- [ ] T005 Run full test suite + manual quickstart validation (WP01)
+- [x] T001 Set destination file timestamps from `MediaFile.CreatedAt` in `FileImporter.Import()` (WP01)
+- [x] T002 Unit test: successful import sets Creation/LastWrite time to device `CreatedAt` (WP01)
+- [x] T003 Unit test: file with no device `CreatedAt` keeps copy-time timestamps, still counted as Copied (WP01)
+- [x] T004 Unit test: skipped (already-imported) and failed-download files are unaffected (WP01)
+- [x] T005 Run full test suite + manual quickstart validation (WP01)
 
 **Implementation sketch**:
 1. In `FileImporter.Import()`, after `device.DownloadFile(...)` returns successfully and the `using var stream` is disposed (end of its scope, before `_history.RecordImport(...)`), set `dest`'s Creation Time and Last Write Time from `file.CreatedAt` when it has a value.
