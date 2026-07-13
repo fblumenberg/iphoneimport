@@ -7,7 +7,7 @@
 
 | ID | Description | WP | Parallel |
 |------|--------------|----|----------|
-| T001 | Set destination file timestamps from `MediaFile.CreatedAt` in `FileImporter.Import()` | WP01 | | [D] |
+| T001 | Set destination file timestamps from `MediaFile.CreatedAt` in `FileImporter.Import()` | WP01 | | [D] | [D] |
 | T002 | Unit test: successful import sets Creation/LastWrite time to device `CreatedAt` | WP01 | | [D] |
 | T003 | Unit test: file with no device `CreatedAt` keeps copy-time timestamps, still counted as Copied | WP01 | | [D] |
 | T004 | Unit test: skipped (already-imported) and failed-download files are unaffected | WP01 | | [D] |
