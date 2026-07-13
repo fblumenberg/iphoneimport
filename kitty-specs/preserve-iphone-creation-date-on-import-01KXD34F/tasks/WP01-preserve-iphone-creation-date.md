@@ -393,3 +393,4 @@ Note the `using var stream = File.OpenWrite(dest);` — the stream is scoped to 
 - 2026-07-13T08:16:30Z – claude:opus:reviewer:reviewer – shell_pid=20936 – Started review via action command
 - 2026-07-13T08:23:13Z – claude:opus:reviewer:reviewer – shell_pid=20936 – Moved to planned
 - 2026-07-13T08:26:08Z – claude:opus:implementer:implementer – shell_pid=14360 – Started implementation via action command
+- 2026-07-13T08:36:24Z – claude:opus:implementer:implementer – shell_pid=14360 – Cycle 1 fix: added missing T002/T003 tests per review feedback
