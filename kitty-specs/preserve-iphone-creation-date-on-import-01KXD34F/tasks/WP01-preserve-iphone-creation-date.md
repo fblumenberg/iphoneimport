@@ -23,8 +23,8 @@ subtasks:
 - T003
 - T004
 - T005
-shell_pid: "20316"
-agent: "claude:opus:implementer:implementer"
+shell_pid: "20936"
+agent: "claude:opus:reviewer:reviewer"
 history:
 - date: '2026-07-13'
   event: created
@@ -390,3 +390,4 @@ Note the `using var stream = File.OpenWrite(dest);` — the stream is scoped to 
 
 - 2026-07-13T07:20:44Z – claude:opus:implementer:implementer – shell_pid=20316 – Assigned agent via action command
 - 2026-07-13T08:16:01Z – claude:opus:implementer:implementer – shell_pid=20316 – Ready for review: FileImporter.Import() now stamps CreationTime/LastWriteTime from MediaFile.CreatedAt on the success path after DownloadFile completes and the stream is closed; null CreatedAt leaves copy-time timestamps and still counts as Copied. Added tests for both cases plus tightened skipped/failed-file tests to assert no destination artifact was touched by the new logic. Also had to fix a pre-existing test-project build breakage (TargetFramework mismatch + missing 'using Xunit;') that was blocking dotnet build/test for the whole repo. dotnet test: 20/23 pass; the 3 remaining failures are pre-existing MediaFileEnumeratorTests failures unrelated to this WP (confirmed via git stash bisection) caused by an earlier merged mission changing DCIM candidate paths - out of scope per owned_files.
+- 2026-07-13T08:16:30Z – claude:opus:reviewer:reviewer – shell_pid=20936 – Started review via action command
