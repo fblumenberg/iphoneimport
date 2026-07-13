@@ -23,7 +23,8 @@ subtasks:
 - T003
 - T004
 - T005
-shell_pid: '20316'
+shell_pid: "20316"
+agent: "claude:opus:implementer:implementer"
 history:
 - date: '2026-07-13'
   event: created
@@ -384,3 +385,7 @@ Note the `using var stream = File.OpenWrite(dest);` — the stream is scoped to 
 - Confirm no timestamp logic leaked into the `dryRun` branch or the `IsAlreadyImported` skip branch.
 - Confirm test cleanup (temp folder deletion) happens in `finally` blocks so a failing assertion doesn't leave test artifacts behind across runs.
 - Confirm no `IFileSystem`-style abstraction was introduced — direct `System.IO.File` calls only, per the plan's explicit decision.
+
+## Activity Log
+
+- 2026-07-13T07:20:44Z – claude:opus:implementer:implementer – shell_pid=20316 – Assigned agent via action command
