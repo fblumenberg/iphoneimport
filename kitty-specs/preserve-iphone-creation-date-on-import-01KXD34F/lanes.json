@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "mission_slug": "preserve-iphone-creation-date-on-import-01KXD34F",
+  "mission_id": "01KXD34F5PDDWVK2QRN9T63SFQ",
+  "mission_branch": "kitty/mission-preserve-iphone-creation-date-on-import-01KXD34F",
+  "target_branch": "master",
+  "lanes": [
+    {
+      "lane_id": "lane-a",
+      "wp_ids": [
+        "WP01"
+      ],
+      "write_scope": [
+        "src/IPhoneImporter/Services/FileImporter.cs",
+        "tests/IPhoneImporter.Tests/FileImporterTests.cs"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "artifact-rendering",
+        "legacy-cleanup",
+        "tests",
+        "workspace"
+      ],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    }
+  ],
+  "computed_at": "2026-07-13T06:58:37.764108+00:00",
+  "computed_from": "dependency_graph+ownership",
+  "planning_artifact_wps": []
+}
