@@ -1,10 +1,12 @@
 {
   "created_at": "2026-07-13T06:37:51.668023+00:00",
-  "friendly_name": "preserve iphone creation date on import",
+  "friendly_name": "Preserve iPhone Creation Date On Import",
   "mission_id": "01KXD34F5PDDWVK2QRN9T63SFQ",
   "mission_number": null,
   "mission_slug": "preserve-iphone-creation-date-on-import-01KXD34F",
   "mission_type": "software-dev",
   "slug": "preserve-iphone-creation-date-on-import-01KXD34F",
-  "target_branch": "master"
+  "target_branch": "master",
+  "vcs": "git",
+  "source_description": "Imported files currently get a file-system date from the time of import instead of the iPhone's original creation date, making file order across imports non-deterministic. Set the destination file's timestamps from the device-reported creation date during import."
 }

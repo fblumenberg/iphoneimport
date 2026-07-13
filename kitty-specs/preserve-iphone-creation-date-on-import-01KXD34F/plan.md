@@ -1,108 +1,59 @@
-# Implementation Plan: [FEATURE]
-*Path: [templates/plan-template.md](templates/plan-template.md)*
+# Implementation Plan: Preserve iPhone Creation Date On Import
 
-
-**Branch**: `[###-feature-name]` | **Date**: [DATE] | **Spec**: [link]
-**Input**: Feature specification from `/kitty-specs/[###-feature-name]/spec.md`
-
-**Note**: This template is filled in by the `/spec-kitty.plan` command. See `src/specify_cli/missions/software-dev/command-templates/plan.md` for the execution workflow.
-
-The planner will not begin until all planning questions have been answered—capture those answers in this document before progressing to later phases.
+**Branch**: `master` | **Date**: 2026-07-13 | **Spec**: [spec.md](spec.md)
+**Input**: Feature specification from `kitty-specs/preserve-iphone-creation-date-on-import-01KXD34F/spec.md`
 
 ## Summary
 
-[Extract from feature spec: primary requirement + technical approach from research]
+`MediaFileEnumerator` already captures a per-file device-reported creation date (`MediaFile.CreatedAt`) via `IMediaDeviceAdapter.GetFileInfo`, but `FileImporter.Import()` never applies it to the copied file — the destination file keeps whatever Creation/Modified timestamp Windows assigns at copy time. The fix: immediately after a file is successfully downloaded in `FileImporter.Import()`, call `File.SetCreationTime` and `File.SetLastWriteTime` on the destination path using `file.CreatedAt`, when present. When `CreatedAt` is `null`, skip both calls and leave today's copy-time behavior for that file. No new abstraction is introduced — the change is a few lines in the existing `Import` loop, following the codebase's existing direct-`System.IO.File` style.
 
 ## Technical Context
 
-<!--
-  ACTION REQUIRED: Replace the content in this section with the technical details
-  for the project. The structure here is presented in advisory capacity to guide
-  the iteration process.
--->
-
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [Project-specific test approach or NEEDS CLARIFICATION]
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [single/web/mobile - determines source structure]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Language/Version**: C# 13 / .NET 10 (`net10.0-windows`)
+**Primary Dependencies**: `MediaDevices` 1.10.1 (MTP device access), `System.CommandLine`, `Spectre.Console`; test stack: xUnit, FluentAssertions, Moq
+**Storage**: Local file system only (destination output folder); no database
+**Testing**: xUnit unit tests in `tests/IPhoneImporter.Tests/`, exercising `FileImporter` against real temp-directory files (no file-system mocking layer exists or is introduced)
+**Target Platform**: Windows desktop (win-x64), self-contained published exe
+**Project Type**: Single project (CLI + WinForms progress UI) — `src/IPhoneImporter/`
+**Performance Goals**: No measurable slowdown of import; two additional `File.Set*Time` calls per copied file (≤10ms overhead per file, per NFR-001)
+**Constraints**: Must not change behavior for files with no device-reported creation date (NFR/FR-003); must not touch files not copied in the current run (FR-004)
+**Scale/Scope**: Single method change (`FileImporter.Import`) plus accompanying unit tests; no new files, no new public API surface
 
 ## Charter Check
 
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
-
-[Gates determined based on charter file]
+*Skipped — no charter exists yet at `.kittify/charter/charter.md` in this repository.*
 
 ## Project Structure
 
 ### Documentation (this feature)
 
 ```
-kitty-specs/[###-feature]/
+kitty-specs/preserve-iphone-creation-date-on-import-01KXD34F/
 ├── plan.md              # This file (/spec-kitty.plan command output)
 ├── research.md          # Phase 0 output (/spec-kitty.plan command)
 ├── data-model.md        # Phase 1 output (/spec-kitty.plan command)
 ├── quickstart.md        # Phase 1 output (/spec-kitty.plan command)
-├── contracts/           # Phase 1 output (/spec-kitty.plan command)
 └── tasks.md             # Phase 2 output (/spec-kitty.tasks command - NOT created by /spec-kitty.plan)
 ```
 
+No `contracts/` directory is generated for this feature — there are no API/wire contracts involved; the change is internal to `FileImporter.Import()`.
+
 ### Source Code (repository root)
-<!--
-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
--->
 
 ```
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
+src/IPhoneImporter/
+├── Models/
+│   └── MediaFile.cs            # unchanged — already exposes CreatedAt
+└── Services/
+    ├── FileImporter.cs         # MODIFIED — set destination timestamps after successful download
+    └── IFileImporter.cs        # unchanged — public signature does not change
 
-tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+tests/IPhoneImporter.Tests/
+└── FileImporterTests.cs        # MODIFIED — new test cases for timestamp behavior
 ```
 
-**Structure Decision**: [Document the selected structure and reference the real
-directories captured above]
+**Structure Decision**: Single project (Option 1). This is a targeted fix inside the existing `Services/FileImporter.cs` file with matching test additions in `tests/IPhoneImporter.Tests/FileImporterTests.cs`. No new projects, folders, or public interfaces are introduced.
 
 ## Complexity Tracking
 
-*Fill ONLY if Charter Check has violations that must be justified*
-
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-|-----------|------------|-------------------------------------|
-| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
-| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |
+*No Charter Check violations — section not applicable.*
