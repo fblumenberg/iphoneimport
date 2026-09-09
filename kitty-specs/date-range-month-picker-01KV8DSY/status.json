@@ -2,7 +2,7 @@
   "event_count": 6,
   "last_event_id": "01KV8ET77W42133JFZ7BZ2RW6X",
   "materialized_at": "2026-06-16T14:54:20.924498+00:00",
-  "mission_number": "",
+  "mission_number": "7",
   "mission_slug": "date-range-month-picker-01KV8DSY",
   "mission_type": "software-dev",
   "summary": {
@@ -22,7 +22,8 @@
       "force_count": 1,
       "lane": "approved",
       "last_event_id": "01KV8ET77W42133JFZ7BZ2RW6X",
-      "last_transition_at": "2026-06-16T14:54:20.924498+00:00"
+      "last_transition_at": "2026-06-16T14:54:20.924498+00:00",
+      "review_result": null
     }
   }
 }

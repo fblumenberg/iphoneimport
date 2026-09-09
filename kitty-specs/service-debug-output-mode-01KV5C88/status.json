@@ -22,7 +22,8 @@
       "force_count": 4,
       "lane": "done",
       "last_event_id": "01KV5HADV6Z38RNH18JFYC22ZP",
-      "last_transition_at": "2026-06-15T11:40:25.830350+00:00"
+      "last_transition_at": "2026-06-15T11:40:25.830350+00:00",
+      "review_result": null
     }
   }
 }

@@ -7,6 +7,7 @@
   "mission_type": "software-dev",
   "slug": "windows-forms-import-gui-01KV5QTG",
   "source_description": "Add a simple Windows Forms GUI that launches when the tool is run with no arguments, providing a single window with output folder selection, date range filter, dry-run toggle, progress bar, and scrolling log.",
+  "status_phase": "1",
   "target_branch": "master",
   "vcs": "git"
 }

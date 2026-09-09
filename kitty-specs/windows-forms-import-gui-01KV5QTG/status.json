@@ -2,7 +2,7 @@
   "event_count": 12,
   "last_event_id": "01KV5SMCCDBW38QHMQ9PZ48XBN",
   "materialized_at": "2026-06-15T14:05:40.621610+00:00",
-  "mission_number": "",
+  "mission_number": "6",
   "mission_slug": "windows-forms-import-gui-01KV5QTG",
   "mission_type": "software-dev",
   "summary": {
@@ -22,14 +22,16 @@
       "force_count": 1,
       "lane": "approved",
       "last_event_id": "01KV5S9JFZYBZC9GN6ABFEGNHM",
-      "last_transition_at": "2026-06-15T13:59:46.431976+00:00"
+      "last_transition_at": "2026-06-15T13:59:46.431976+00:00",
+      "review_result": null
     },
     "WP02": {
       "actor": "user",
       "force_count": 1,
       "lane": "approved",
       "last_event_id": "01KV5SMCCDBW38QHMQ9PZ48XBN",
-      "last_transition_at": "2026-06-15T14:05:40.621610+00:00"
+      "last_transition_at": "2026-06-15T14:05:40.621610+00:00",
+      "review_result": null
     }
   }
 }

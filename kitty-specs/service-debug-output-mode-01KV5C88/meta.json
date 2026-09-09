@@ -7,6 +7,7 @@
   "mission_type": "software-dev",
   "slug": "service-debug-output-mode-01KV5C88",
   "source_description": "Add a --debug flag that implies --verbose and additionally emits service-level diagnostics from MediaFileEnumerator: roots tried, directory walk steps, and each raw filepath from the device before extension filtering.",
+  "status_phase": "1",
   "target_branch": "master",
   "vcs": "git"
 }

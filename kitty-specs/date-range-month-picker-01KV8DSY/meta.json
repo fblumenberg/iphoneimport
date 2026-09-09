@@ -7,6 +7,7 @@
   "mission_type": "software-dev",
   "slug": "date-range-month-picker-01KV8DSY",
   "source_description": "Replace the yyyyMM text boxes for From/To date range with month-granularity date picker controls.",
+  "status_phase": "1",
   "target_branch": "master",
   "vcs": "git"
 }

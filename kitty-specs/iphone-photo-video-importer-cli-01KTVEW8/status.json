@@ -22,28 +22,32 @@
       "force_count": 1,
       "lane": "done",
       "last_event_id": "01KTVKDMVSJ2K78VDGH4XEFQT8",
-      "last_transition_at": "2026-06-11T15:04:44.153697+00:00"
+      "last_transition_at": "2026-06-11T15:04:44.153697+00:00",
+      "review_result": null
     },
     "WP02": {
       "actor": "user",
       "force_count": 2,
       "lane": "done",
       "last_event_id": "01KTVKDS7GE24YXQX9J268G1PC",
-      "last_transition_at": "2026-06-11T15:04:48.624079+00:00"
+      "last_transition_at": "2026-06-11T15:04:48.624079+00:00",
+      "review_result": null
     },
     "WP03": {
       "actor": "user",
       "force_count": 1,
       "lane": "done",
       "last_event_id": "01KTVKDXN9X01K50J3N2KHXYWY",
-      "last_transition_at": "2026-06-11T15:04:53.161760+00:00"
+      "last_transition_at": "2026-06-11T15:04:53.161760+00:00",
+      "review_result": null
     },
     "WP04": {
       "actor": "user",
       "force_count": 1,
       "lane": "done",
       "last_event_id": "01KTVKE23Y563D0SGFTKJNKBN4",
-      "last_transition_at": "2026-06-11T15:04:57.726893+00:00"
+      "last_transition_at": "2026-06-11T15:04:57.726893+00:00",
+      "review_result": null
     }
   }
 }

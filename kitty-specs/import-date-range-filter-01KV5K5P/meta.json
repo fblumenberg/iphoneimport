@@ -7,6 +7,7 @@
   "mission_type": "software-dev",
   "slug": "import-date-range-filter-01KV5K5P",
   "source_description": "Add --from yyyyMM and --to yyyyMM CLI options to limit which date-named subdirectories are scanned and copied. Directories whose yyyyMM prefix falls outside the specified range are skipped.",
+  "status_phase": "1",
   "target_branch": "master",
   "vcs": "git"
 }

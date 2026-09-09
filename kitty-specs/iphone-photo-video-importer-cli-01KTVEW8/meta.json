@@ -7,6 +7,7 @@
   "mission_type": "software-dev",
   "slug": "iphone-photo-video-importer-cli-01KTVEW8",
   "source_description": "A Windows .NET CLI tool that connects to an iPhone via USB, imports all photos and videos to a user-specified output folder, and tracks previously imported files to enable incremental imports.",
+  "status_phase": "1",
   "target_branch": "master",
   "vcs": "git"
 }

@@ -22,14 +22,16 @@
       "force_count": 2,
       "lane": "done",
       "last_event_id": "01KV5NZ320B4QED5WKFNC8M4CZ",
-      "last_transition_at": "2026-06-15T13:01:37.216538+00:00"
+      "last_transition_at": "2026-06-15T13:01:37.216538+00:00",
+      "review_result": null
     },
     "WP02": {
       "actor": "user",
       "force_count": 2,
       "lane": "done",
       "last_event_id": "01KV5NZ7HRPTJR11FYVNSCBSVN",
-      "last_transition_at": "2026-06-15T13:01:41.816274+00:00"
+      "last_transition_at": "2026-06-15T13:01:41.816274+00:00",
+      "review_result": null
     }
   }
 }

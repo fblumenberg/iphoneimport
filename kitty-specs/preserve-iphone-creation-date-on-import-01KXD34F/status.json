@@ -2,7 +2,7 @@
   "event_count": 11,
   "last_event_id": "01KXDA41JA6DE91PB1FT3JZWWR",
   "materialized_at": "2026-07-13T08:39:55.722055+00:00",
-  "mission_number": "",
+  "mission_number": "8",
   "mission_slug": "preserve-iphone-creation-date-on-import-01KXD34F",
   "mission_type": "software-dev",
   "summary": {
@@ -22,7 +22,8 @@
       "force_count": 2,
       "lane": "approved",
       "last_event_id": "01KXDA41JA6DE91PB1FT3JZWWR",
-      "last_transition_at": "2026-07-13T08:39:55.722055+00:00"
+      "last_transition_at": "2026-07-13T08:39:55.722055+00:00",
+      "review_result": null
     }
   }
 }
