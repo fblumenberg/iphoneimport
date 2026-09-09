@@ -9,3 +9,5 @@ project:
   slug: claude
   node_id: 9c7bc094baa3
   build_id: 72dffc48-c32b-4346-bbd1-b930fcc4b7f1
+charter: .kittify/charter/charter.yaml
+env_file: ${SPEC_KITTY_HOME}/.kitty.env

@@ -1,0 +1,11 @@
+adapter_id: fresh-seed
+adapter_version: 3.2.6.2
+artifacts: []
+built_in_only: true
+bundle_content_hash:
+created_at: '1970-01-01T00:00:00+00:00'
+manifest_hash: feea4830125525f73b0e707643aafd0055a3590ef063d0ed3fd93b30dde4d9e7
+mission_id:
+run_id: fresh-project-seed
+schema_version: '2'
+synthesizer_version: 3.2.6.2
