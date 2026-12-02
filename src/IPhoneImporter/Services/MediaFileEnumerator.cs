@@ -50,7 +50,7 @@ public sealed class MediaFileEnumerator : IMediaFileEnumerator
 
                 foreach (var subdir in subdirs)
                 {
-                    var prefix = GetYearMonthPrefix(Path.GetFileName(subdir));
+                    var prefix = GetYearMonthPrefix(Path.GetFileName(subdir.TrimEnd('\\', '/')));
                     if (prefix != null && !filter.Includes(prefix))
                     {
                         onDebug?.Invoke($"DEBUG SKIP  {subdir}  [date filter]");

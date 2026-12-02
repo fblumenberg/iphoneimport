@@ -57,6 +57,8 @@ public sealed class ImportForm : Form
         var dateRow = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Fill, WrapContents = false };
         _fromPicker = MakeMonthPicker();
         _toPicker   = MakeMonthPicker();
+        _fromPicker.ValueChanged += (_, _) => _fromPicker.Checked = true;
+        _toPicker.ValueChanged += (_, _) => _toPicker.Checked = true;
         _dryRunCheckBox = new CheckBox { Text = "Dry run", AutoSize = true, Checked = false };
         dateRow.Controls.AddRange([_fromPicker, new Label { Text = "To:", AutoSize = true, Anchor = AnchorStyles.Left }, _toPicker, _dryRunCheckBox]);
         topPanel.Controls.Add(dateRow, 1, 1);
@@ -217,7 +219,9 @@ public sealed class ImportForm : Form
             using var device = deviceService.Connect();
             var adapter = new MediaDeviceAdapter(device);
 
-            logProgress.Report("Scanning device…");
+            logProgress.Report(filter is null
+                ? "Scanning device (all months)…"
+                : $"Scanning device ({filter.From ?? "earliest"} to {filter.To ?? "latest"})…");
             var files = enumerator.EnumerateFiles(adapter, filter: filter).ToList();
             logProgress.Report($"Found {files.Count} file(s) — starting import…");
 
