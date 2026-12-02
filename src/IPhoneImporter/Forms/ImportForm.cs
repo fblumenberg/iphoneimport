@@ -14,6 +14,8 @@ public sealed class ImportForm : Form
     private DateTimePicker _fromPicker = null!;
     private DateTimePicker _toPicker = null!;
     private CheckBox _dryRunCheckBox = null!;
+    private CheckBox _verboseCheckBox = null!;
+    private CheckBox _debugCheckBox = null!;
     private Button _startButton = null!;
     private Label _errorLabel = null!;
     private ProgressBar _progressBar = null!;
@@ -38,7 +40,7 @@ public sealed class ImportForm : Form
             AutoSize = true,
             Padding = new Padding(8),
             ColumnCount = 3,
-            RowCount = 4,
+            RowCount = 5,
         };
         topPanel.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));          // label column
         topPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));     // input column
@@ -64,15 +66,22 @@ public sealed class ImportForm : Form
         topPanel.Controls.Add(dateRow, 1, 1);
         topPanel.SetColumnSpan(dateRow, 2);
 
-        // Row 2: error label
+        var outputRow = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Fill, WrapContents = false };
+        _verboseCheckBox = new CheckBox { Text = "Verbose", AutoSize = true };
+        _debugCheckBox = new CheckBox { Text = "Debug (includes verbose)", AutoSize = true };
+        outputRow.Controls.AddRange([_verboseCheckBox, _debugCheckBox]);
+        topPanel.Controls.Add(outputRow, 1, 2);
+        topPanel.SetColumnSpan(outputRow, 2);
+
+        // Row 3: error label
         _errorLabel = new Label { ForeColor = Color.Red, AutoSize = true, Visible = false, Dock = DockStyle.Fill };
-        topPanel.Controls.Add(_errorLabel, 0, 2);
+        topPanel.Controls.Add(_errorLabel, 0, 3);
         topPanel.SetColumnSpan(_errorLabel, 3);
 
-        // Row 3: Start button
+        // Row 4: Start button
         _startButton = new Button { Text = "Start", Dock = DockStyle.Fill };
         _startButton.Click += StartButton_Click;
-        topPanel.Controls.Add(_startButton, 0, 3);
+        topPanel.Controls.Add(_startButton, 0, 4);
         topPanel.SetColumnSpan(_startButton, 3);
 
         // --- progress bar ---
@@ -184,7 +193,10 @@ public sealed class ImportForm : Form
         var logProgress   = new Progress<string>(AppendLog);
         var countProgress = new Progress<int>(cur => _progressBar.Value = Math.Min(cur, _progressBar.Maximum));
 
-        _ = Task.Run(() => RunImport(outputFolder!, filter, _dryRunCheckBox.Checked, logProgress, countProgress))
+        var dryRun = _dryRunCheckBox.Checked;
+        var verbose = _verboseCheckBox.Checked;
+        var debug = _debugCheckBox.Checked;
+        _ = Task.Run(() => RunImport(outputFolder!, filter, dryRun, verbose, debug, logProgress, countProgress))
                 .ContinueWith(_ => Invoke(() =>
                 {
                     _startButton.Enabled = true;
@@ -205,6 +217,8 @@ public sealed class ImportForm : Form
         string outputFolder,
         DateRangeFilter? filter,
         bool dryRun,
+        bool verbose,
+        bool debug,
         IProgress<string> logProgress,
         IProgress<int> countProgress)
     {
@@ -213,6 +227,7 @@ public sealed class ImportForm : Form
         var deviceService  = new DeviceService();
         var enumerator     = new MediaFileEnumerator();
         var importer       = new FileImporter(historyService);
+        verbose |= debug;
 
         try
         {
@@ -222,7 +237,14 @@ public sealed class ImportForm : Form
             logProgress.Report(filter is null
                 ? "Scanning device (all months)…"
                 : $"Scanning device ({filter.From ?? "earliest"} to {filter.To ?? "latest"})…");
-            var files = enumerator.EnumerateFiles(adapter, filter: filter).ToList();
+            var files = new List<MediaFile>();
+            foreach (var file in enumerator.EnumerateFiles(
+                adapter, onDebug: debug ? logProgress.Report : null, filter: filter))
+            {
+                if (verbose)
+                    logProgress.Report($"SCAN  {file.DevicePath}");
+                files.Add(file);
+            }
             logProgress.Report($"Found {files.Count} file(s) — starting import…");
 
             Invoke(() =>
@@ -240,7 +262,9 @@ public sealed class ImportForm : Form
                 onProgress: (file, cur, _) =>
                 {
                     var verb = dryRun ? "would copy" : "copied";
-                    logProgress.Report($"{file.FileName} → {verb}");
+                    logProgress.Report(verbose
+                        ? $"{(dryRun ? "DRY RUN " : "")}{file.DevicePath} → {Path.Combine(outputFolder, file.FileName)}"
+                        : $"{file.FileName} → {verb}");
                     countProgress.Report(cur);
                 });
 
