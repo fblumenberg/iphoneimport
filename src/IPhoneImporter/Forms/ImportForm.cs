@@ -185,6 +185,7 @@ public sealed class ImportForm : Form
         new UserSettings { LastOutputFolder = outputFolder! }.Save();
 
         _logBox.Clear();
+        AppendLog("Connecting to iPhone…");
         _startButton.Enabled = false;
         _startButton.Text = "Running…";
         _progressBar.Style = ProgressBarStyle.Marquee;
@@ -265,8 +266,8 @@ public sealed class ImportForm : Form
                     logProgress.Report(verbose
                         ? $"{(dryRun ? "DRY RUN " : "")}{file.DevicePath} → {Path.Combine(outputFolder, file.FileName)}"
                         : $"{file.FileName} → {verb}");
-                    countProgress.Report(cur);
-                });
+                },
+                onProcessed: (_, cur, _) => countProgress.Report(cur));
 
             logProgress.Report(
                 $"Done. {result.Copied} copied, {result.Failed} failed, {result.Skipped} skipped.");

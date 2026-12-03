@@ -10,6 +10,38 @@ public sealed class MediaFileEnumeratorTests
 {
     private readonly MediaFileEnumerator _enumerator = new();
 
+    [Fact]
+    public void EnumerateFiles_DebugIncludesDeviceCreationDate()
+    {
+        var adapter = new Mock<IMediaDeviceAdapter>();
+        var messages = new List<string>();
+        var path = @"\Internal Storage\202606_a\IMG_0001.JPG";
+        adapter.Setup(a => a.DirectoryExists(@"\Internal Storage")).Returns(true);
+        adapter.Setup(a => a.EnumerateFiles(@"\Internal Storage", "*", SearchOption.AllDirectories))
+            .Returns([path]);
+        adapter.Setup(a => a.GetFileInfo(path))
+            .Returns((1000L, new DateTime(2026, 6, 15, 14, 30, 0)));
+
+        _enumerator.EnumerateFiles(adapter.Object, onDebug: messages.Add).ToList();
+
+        messages.Should().Contain($"DEBUG DATE  {path}  [2026-06-15 14:30:00]");
+    }
+
+    [Fact]
+    public void EnumerateFiles_ReportsDirectoryBeforeScanningIt()
+    {
+        var adapter = new Mock<IMediaDeviceAdapter>();
+        var messages = new List<string>();
+        adapter.Setup(a => a.DirectoryExists(@"\Internal Storage")).Returns(true);
+        adapter.Setup(a => a.EnumerateFiles(@"\Internal Storage", "*", SearchOption.AllDirectories))
+            .Callback(() => messages.Should().Contain("DEBUG SCAN  \\Internal Storage  [all directories]"))
+            .Returns([]);
+
+        _enumerator.EnumerateFiles(adapter.Object, onDebug: messages.Add).ToList();
+
+        messages.Should().Contain("DEBUG SCAN  \\Internal Storage  [all directories]");
+    }
+
     [Theory]
     [InlineData(@"\Internal Storage\202601_a")]
     [InlineData(@"\Internal Storage\202601_a\")]

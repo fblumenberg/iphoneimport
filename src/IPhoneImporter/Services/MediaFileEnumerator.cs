@@ -29,6 +29,7 @@ public sealed class MediaFileEnumerator : IMediaFileEnumerator
             if (filter == null)
             {
                 // Unchanged behaviour: recurse into all subdirs from root
+                onDebug?.Invoke($"DEBUG SCAN  {root}  [all directories]");
                 foreach (var file in ProcessFilePaths(
                     device.EnumerateFiles(root, "*", SearchOption.AllDirectories), device, onDebug))
                     yield return file;
@@ -39,12 +40,14 @@ public sealed class MediaFileEnumerator : IMediaFileEnumerator
                 // before any file enumeration occurs (C-003).
 
                 // 1. Files directly in root (no date-subdir layer)
+                onDebug?.Invoke($"DEBUG SCAN  {root}  [top directory]");
                 foreach (var file in ProcessFilePaths(
                     device.EnumerateFiles(root, "*", SearchOption.TopDirectoryOnly), device, onDebug))
                     yield return file;
 
                 // 2. Subdirectories of root — apply date filter
                 IEnumerable<string> subdirs;
+                onDebug?.Invoke($"DEBUG LIST  {root}  [directories]");
                 try { subdirs = device.EnumerateDirectories(root); }
                 catch { subdirs = []; }
 
@@ -56,6 +59,7 @@ public sealed class MediaFileEnumerator : IMediaFileEnumerator
                         onDebug?.Invoke($"DEBUG SKIP  {subdir}  [date filter]");
                         continue;
                     }
+                    onDebug?.Invoke($"DEBUG SCAN  {subdir}  [all directories]");
                     foreach (var file in ProcessFilePaths(
                         device.EnumerateFiles(subdir, "*", SearchOption.AllDirectories), device, onDebug))
                         yield return file;
@@ -121,6 +125,7 @@ public sealed class MediaFileEnumerator : IMediaFileEnumerator
                 continue;
 
             var (length, createdAt) = device.GetFileInfo(filePath);
+            onDebug?.Invoke($"DEBUG DATE  {filePath}  [{(createdAt is { } date ? date.ToString("yyyy-MM-dd HH:mm:ss") : "unavailable")}]");
             var fileName = Path.GetFileName(filePath);
 
             yield return new MediaFile

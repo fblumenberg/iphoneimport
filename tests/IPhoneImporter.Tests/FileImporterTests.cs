@@ -130,10 +130,13 @@ public sealed class FileImporterTests
 
         try
         {
-            var result = importer.Import(files, outputFolder, devMock.Object, dryRun: false);
+            var processed = new List<int>();
+            var result = importer.Import(files, outputFolder, devMock.Object, dryRun: false,
+                onProcessed: (_, current, _) => processed.Add(current));
 
             result.Copied.Should().Be(2);
             result.Failed.Should().Be(1);
+            processed.Should().Equal(1, 2, 3);
             result.Failures.Should().HaveCount(1);
             result.Failures[0].FileName.Should().Be("B.jpg");
 
@@ -202,6 +205,24 @@ public sealed class FileImporterTests
         result.Copied.Should().Be(2);
         devMock.Verify(d => d.DownloadFile(It.IsAny<string>(), It.IsAny<Stream>()), Times.Never);
         histMock.Verify(h => h.RecordImport(It.IsAny<MediaFile>(), It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
+    public void Import_OnProcessed_IncludesSkippedFiles()
+    {
+        var histMock = new Mock<IImportHistoryService>();
+        var devMock = new Mock<IMediaDeviceAdapter>();
+        histMock.Setup(h => h.IsAlreadyImported(It.Is<MediaFile>(file => file.FileName == "A.jpg")))
+            .Returns(true);
+        var processed = new List<int>();
+
+        var result = new FileImporter(histMock.Object).Import(
+            [MakeFile("A.jpg"), MakeFile("B.jpg")], Path.GetTempPath(), devMock.Object,
+            dryRun: true, onProcessed: (_, current, _) => processed.Add(current));
+
+        processed.Should().Equal(1, 2);
+        result.Skipped.Should().Be(1);
+        result.Copied.Should().Be(1);
     }
 
     [Fact]

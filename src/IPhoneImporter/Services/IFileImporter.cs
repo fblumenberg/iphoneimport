@@ -9,5 +9,6 @@ public interface IFileImporter
         string outputFolder,
         IMediaDeviceAdapter device,
         bool dryRun,
-        Action<MediaFile, int, int>? onProgress = null);
+        Action<MediaFile, int, int>? onProgress = null,
+        Action<MediaFile, int, int>? onProcessed = null);
 }

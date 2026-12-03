@@ -13,7 +13,8 @@ public sealed class FileImporter : IFileImporter
         string outputFolder,
         IMediaDeviceAdapter device,
         bool dryRun,
-        Action<MediaFile, int, int>? onProgress = null)
+        Action<MediaFile, int, int>? onProgress = null,
+        Action<MediaFile, int, int>? onProcessed = null)
     {
         var fileList = files.ToList();
         var result = new ImportResult { TotalFound = fileList.Count };
@@ -29,6 +30,7 @@ public sealed class FileImporter : IFileImporter
             if (_history.IsAlreadyImported(file))
             {
                 result.Skipped++;
+                onProcessed?.Invoke(file, current, fileList.Count);
                 continue;
             }
 
@@ -36,6 +38,7 @@ public sealed class FileImporter : IFileImporter
             {
                 result.Copied++;
                 onProgress?.Invoke(file, current, fileList.Count);
+                onProcessed?.Invoke(file, current, fileList.Count);
                 continue;
             }
 
@@ -64,6 +67,7 @@ public sealed class FileImporter : IFileImporter
                 result.Failures.Add((file.FileName, ex.Message));
                 // FR-015: do NOT call _history.RecordImport() on failure
             }
+            onProcessed?.Invoke(file, current, fileList.Count);
         }
 
         return result;
