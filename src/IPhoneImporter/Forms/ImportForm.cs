@@ -79,10 +79,21 @@ public sealed class ImportForm : Form
         topPanel.SetColumnSpan(_errorLabel, 3);
 
         // Row 4: Start button
-        _startButton = new Button { Text = "Start", Dock = DockStyle.Fill };
+        _startButton = new Button
+        {
+            Text = "Start import",
+            Dock = DockStyle.Fill,
+            MinimumSize = new Size(0, 48),
+            Margin = new Padding(3, 10, 3, 3),
+            FlatStyle = FlatStyle.Flat,
+            BackColor = SystemColors.Highlight,
+            ForeColor = SystemColors.HighlightText,
+            Font = new Font(Font.FontFamily, 11f, FontStyle.Bold),
+        };
         _startButton.Click += StartButton_Click;
         topPanel.Controls.Add(_startButton, 0, 4);
         topPanel.SetColumnSpan(_startButton, 3);
+        AcceptButton = _startButton;
 
         // --- progress bar ---
         _progressBar = new ProgressBar { Dock = DockStyle.Top, Height = 20 };
@@ -201,7 +212,7 @@ public sealed class ImportForm : Form
                 .ContinueWith(_ => Invoke(() =>
                 {
                     _startButton.Enabled = true;
-                    _startButton.Text = "Start";
+                    _startButton.Text = "Start import";
                     _progressBar.Style = ProgressBarStyle.Blocks;
                 }));
     }
