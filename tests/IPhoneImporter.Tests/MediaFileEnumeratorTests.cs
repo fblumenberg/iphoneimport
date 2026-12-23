@@ -66,10 +66,8 @@ public sealed class MediaFileEnumeratorTests
     public void EnumerateFiles_ReturnsPhotosAndVideos_WhenDcimExists()
     {
         var adapter = new Mock<IMediaDeviceAdapter>();
-        adapter.Setup(a => a.DirectoryExists(@"\Internal Storage\DCIM")).Returns(true);
-        adapter.Setup(a => a.DirectoryExists(@"\Internal Storage\Videos")).Returns(false);
-        adapter.Setup(a => a.DirectoryExists(@"\Phone\DCIM")).Returns(false);
-        adapter.Setup(a => a.EnumerateFiles(@"\Internal Storage\DCIM", "*", SearchOption.AllDirectories))
+        adapter.Setup(a => a.DirectoryExists(@"\Internal Storage")).Returns(true);
+        adapter.Setup(a => a.EnumerateFiles(@"\Internal Storage", "*", SearchOption.AllDirectories))
                .Returns([@"\Internal Storage\DCIM\100APPLE\IMG_0001.JPG",
                           @"\Internal Storage\DCIM\100APPLE\IMG_0002.MOV"]);
         adapter.Setup(a => a.GetFileInfo(@"\Internal Storage\DCIM\100APPLE\IMG_0001.JPG"))
@@ -89,9 +87,8 @@ public sealed class MediaFileEnumeratorTests
     public void EnumerateFiles_ExcludesNonMediaFiles()
     {
         var adapter = new Mock<IMediaDeviceAdapter>();
-        adapter.Setup(a => a.DirectoryExists(@"\Internal Storage\DCIM")).Returns(true);
-        adapter.Setup(a => a.DirectoryExists(It.IsNotIn(@"\Internal Storage\DCIM"))).Returns(false);
-        adapter.Setup(a => a.EnumerateFiles(@"\Internal Storage\DCIM", "*", SearchOption.AllDirectories))
+        adapter.Setup(a => a.DirectoryExists(@"\Internal Storage")).Returns(true);
+        adapter.Setup(a => a.EnumerateFiles(@"\Internal Storage", "*", SearchOption.AllDirectories))
                .Returns([@"\Internal Storage\DCIM\100APPLE\IMG_0001.AAE",
                           @"\Internal Storage\DCIM\100APPLE\IMG_0001.JPG"]);
         adapter.Setup(a => a.GetFileInfo(@"\Internal Storage\DCIM\100APPLE\IMG_0001.JPG"))
@@ -118,9 +115,8 @@ public sealed class MediaFileEnumeratorTests
     public void EnumerateFiles_DeviceFileId_IsCorrectlyFormatted()
     {
         var adapter = new Mock<IMediaDeviceAdapter>();
-        adapter.Setup(a => a.DirectoryExists(@"\Internal Storage\DCIM")).Returns(true);
-        adapter.Setup(a => a.DirectoryExists(It.IsNotIn(@"\Internal Storage\DCIM"))).Returns(false);
-        adapter.Setup(a => a.EnumerateFiles(@"\Internal Storage\DCIM", "*", SearchOption.AllDirectories))
+        adapter.Setup(a => a.DirectoryExists(@"\Internal Storage")).Returns(true);
+        adapter.Setup(a => a.EnumerateFiles(@"\Internal Storage", "*", SearchOption.AllDirectories))
                .Returns([@"\Internal Storage\DCIM\100APPLE\IMG_0001.HEIC"]);
         adapter.Setup(a => a.GetFileInfo(It.IsAny<string>())).Returns((2_000_000L, (DateTime?)null));
 
